@@ -1,0 +1,135 @@
+// Storefront base rules (formerly loaded from a separate utility stylesheet,
+// kept unchanged and in the same cascade position: before the plugin rules).
+// No left/right declarations here, so the generated RTL file is identical.
+:root{--at-ctnr:1140px;--at-ctnr-min:1100px;--at-gtr:15px}
+html{scroll-behavior:var(--at-scr-beh,initial)}
+.at-svg{fill:var(--at-cl)}
+.at-svg circle,.at-svg ellipse,.at-svg line,.at-svg path,.at-svg polyline,.at-svg rect,.at-svg text{fill:inherit}
+.at-svg-wrp{--at-ln-h:0;line-height:var(--at-ln-h)}
+.at-svg-wrp svg{height:var(--at-h,inherit);width:var(--at-w,inherit)}
+
+@import '../shared/countdown-timer.scss';
+@import '../shared/counter-bar.scss';
+
+/* Storefront product page — isolate from theme quirks */
+.single-product,
+.woocommerce div.product {
+	div.images,
+	.woocommerce-product-gallery {
+		position: relative;
+	}
+
+	.woocommerce-product-gallery__wrapper {
+		position: relative;
+	}
+
+	.wpext-dealpulse-timer-wrap:not( .wpext-dealpulse-timer-wrap--has-wrap-border ),
+	.wpext-dealpulse-bar {
+		clear: both;
+		max-width: 100%;
+		border: none;
+		box-shadow: none;
+		outline: none;
+	}
+
+	.wpext-dealpulse-timer-wrap--has-wrap-border {
+		border-style: var( --wpext-dealpulse-timer-wrap-border-style, solid );
+		border-width: var( --wpext-dealpulse-timer-wrap-border-width, 1px );
+		border-color: var( --wpext-dealpulse-timer-wrap-border-color, #dcdcde );
+		border-radius: var( --wpext-dealpulse-timer-wrap-border-radius, 6px );
+		padding: var( --wpext-dealpulse-timer-wrap-padding, 12px 14px );
+		background: #fff;
+		box-shadow: none;
+		outline: none;
+	}
+
+	.wpext-dealpulse-timer-wrap:not( .wpext-dealpulse-timer-wrap--vertical ):not( .wpext-dealpulse-timer-wrap--circle )
+		.wpext-dealpulse-timer__unit {
+		float: none;
+		width: var( --wpext-dealpulse-timer-unit-width, auto );
+		min-width: var( --wpext-dealpulse-timer-unit-width, 4.25rem );
+		height: var( --wpext-dealpulse-timer-unit-height, auto );
+		min-height: var( --wpext-dealpulse-timer-unit-height, 4.25rem );
+	}
+
+	.wpext-dealpulse-timer-wrap--vertical {
+		.wpext-dealpulse-timer__unit {
+			float: none;
+			width: 100%;
+			min-width: 0;
+			max-width: none;
+		}
+
+		.wpext-dealpulse-timer__value,
+		.wpext-dealpulse-timer__label {
+			display: block;
+			float: none;
+			width: auto;
+			max-width: none;
+			overflow: visible;
+			text-overflow: clip;
+			white-space: nowrap;
+			background: transparent;
+		}
+
+		.wpext-dealpulse-timer__value {
+			font-size: var( --wpext-dealpulse-timer-size, 26px ) !important;
+		}
+
+		.wpext-dealpulse-timer__label {
+			font-size: var( --wpext-dealpulse-timer-label-size, 13px ) !important;
+		}
+	}
+
+	.wpext-dealpulse-timer-wrap--circle .wpext-dealpulse-timer__unit {
+		float: none;
+		width: var( --wpext-dealpulse-timer-unit-width, auto );
+		min-width: var( --wpext-dealpulse-timer-unit-width, 4.25rem );
+		height: var( --wpext-dealpulse-timer-unit-height, auto );
+		min-height: var( --wpext-dealpulse-timer-unit-height, 4.25rem );
+	}
+
+	.wpext-dealpulse-timer-wrap:not( .wpext-dealpulse-timer-wrap--vertical ) .wpext-dealpulse-timer__value,
+	.wpext-dealpulse-timer-wrap:not( .wpext-dealpulse-timer-wrap--vertical ) .wpext-dealpulse-timer__label {
+		display: block;
+		float: none;
+		width: auto;
+		background: transparent;
+	}
+
+	.wpext-dealpulse-timer__label {
+		font-size: var( --wpext-dealpulse-timer-label-size, 13px ) !important;
+	}
+
+	.wpext-dealpulse-bar__track {
+		display: block;
+		width: 100%;
+	}
+
+	.wpext-dealpulse-timer-expiry {
+		clear: both;
+		margin: 0.75rem 0;
+		padding: 0.75rem 1rem;
+		border: 1px solid #dcdcde;
+		border-radius: 6px;
+		line-height: 1.5;
+	}
+
+	.wpext-dealpulse-timer-expiry p:last-child {
+		margin-bottom: 0;
+	}
+}
+
+.wpext-dealpulse-cart-price__regular {
+	opacity: 0.65;
+	text-decoration: line-through;
+}
+
+.wpext-dealpulse-cart-price__sale {
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.wpext-dealpulse-deal-page {
+	padding: 1rem 0;
+}

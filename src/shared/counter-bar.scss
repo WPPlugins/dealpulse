@@ -1,0 +1,135 @@
+/* Shared counter bar styles (storefront + admin preview). */
+
+.wpext-dealpulse-bar {
+	box-sizing: border-box;
+	margin: 1rem 0 1.25rem;
+	max-width: 100%;
+	border: none;
+	background: transparent;
+	box-shadow: none;
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+}
+
+.wpext-dealpulse-bar__inner {
+	position: relative;
+	max-width: 100%;
+
+	&--has-wrap-border {
+		border-style: var( --wpext-dealpulse-bar-border, solid );
+		border-width: var( --wpext-dealpulse-bar-border-width, 1px );
+		border-color: var( --wpext-dealpulse-bar-border-color, #dcdcde );
+		border-radius: var( --wpext-dealpulse-bar-wrap-radius, 6px );
+		padding: var( --wpext-dealpulse-bar-wrap-padding, 12px 14px );
+		background: #fff;
+		box-sizing: border-box;
+	}
+}
+
+.wpext-dealpulse-bar__headline {
+	margin: 0 0 0.5rem;
+	font-weight: 700;
+	color: #1d2327;
+	line-height: 1.35;
+}
+
+.wpext-dealpulse-bar__label,
+.wpext-dealpulse-bar__text {
+	margin: 0 0 0.5rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: #1d2327;
+	line-height: 1.5;
+
+	span {
+		font-weight: 600;
+	}
+}
+
+.wpext-dealpulse-bar__track {
+	height: var( --wpext-dealpulse-bar-height, 10px );
+	background-color: var( --wpext-dealpulse-bar-bg, #f0f0f1 );
+	border-radius: var( --wpext-dealpulse-bar-radius, 999px );
+	overflow: hidden;
+	border: none;
+	box-shadow: inset 0 1px 2px rgba( 0, 0, 0, 0.04 );
+}
+
+.wpext-dealpulse-bar--delayed {
+	display: none;
+}
+
+.wpext-dealpulse-bar--delayed.is-visible {
+	display: block;
+}
+
+.wpext-dealpulse-bar--sharp,
+.wpext-dealpulse-bar[data-edges='sharp'] {
+	--wpext-dealpulse-bar-radius: 0;
+}
+
+.wpext-dealpulse-bar--smooth,
+.wpext-dealpulse-bar[data-edges='smooth'] {
+	--wpext-dealpulse-bar-radius: 4px;
+}
+
+.wpext-dealpulse-bar--rounded,
+.wpext-dealpulse-bar[data-edges='rounded'] {
+	--wpext-dealpulse-bar-radius: 999px;
+}
+
+.wpext-dealpulse-bar__fill {
+	position: relative;
+	height: 100%;
+	min-width: 2px;
+	background-color: var( --wpext-dealpulse-bar-active, #d63638 );
+	border-radius: var( --wpext-dealpulse-bar-radius, 999px );
+	transition: width 0.35s ease;
+	overflow: hidden;
+}
+
+@mixin wpext-dealpulse-bar-stripe-overlay {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background-image: linear-gradient(
+		-45deg,
+		rgba( 255, 255, 255, 0.22 ) 25%,
+		transparent 25%,
+		transparent 50%,
+		rgba( 255, 255, 255, 0.22 ) 50%,
+		rgba( 255, 255, 255, 0.22 ) 75%,
+		transparent 75%,
+		transparent
+	);
+	background-size: 1rem 1rem;
+	pointer-events: none;
+}
+
+.wpext-dealpulse-bar--skin-stripe .wpext-dealpulse-bar__fill::after,
+.wpext-dealpulse-bar[data-skin='stripe'] .wpext-dealpulse-bar__fill::after,
+.wpext-dealpulse-bar__fill--striped::after {
+	@include wpext-dealpulse-bar-stripe-overlay;
+}
+
+.wpext-dealpulse-bar--skin-stripe-animate .wpext-dealpulse-bar__fill::after,
+.wpext-dealpulse-bar[data-skin='stripe_animate'] .wpext-dealpulse-bar__fill::after,
+.wpext-dealpulse-bar__fill--striped-animate::after {
+	@include wpext-dealpulse-bar-stripe-overlay;
+	animation: wpext-dealpulse-bar-stripe 1.25s linear infinite;
+}
+
+@keyframes wpext-dealpulse-bar-stripe {
+	from {
+		background-position: 0 0;
+	}
+
+	to {
+		background-position: 1rem 0;
+	}
+}

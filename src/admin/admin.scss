@@ -1,0 +1,4063 @@
+@import '../prefix-vars.scss';
+@import '../mixins';
+@import 'dp-base';
+
+/* Plugin-wide brand color. */
+#wpext-dealpulse {
+	--wpext-dealpulse-primary: #0073aa;
+	--wpext-dealpulse-primary-hover: #006291;
+	--wpext-dealpulse-alert: #e15334;
+	--wpext-dealpulse-alert-hover: #c94528;
+	--wpext-dealpulse-alert-bg: #fdf0ed;
+	--at-primary: #0073aa;
+	--at-primary--hover: #006291;
+
+	.components-button.is-primary:not(:disabled) {
+		background: var(--wpext-dealpulse-primary);
+		border-color: var(--wpext-dealpulse-primary);
+
+		&:hover:not(:disabled) {
+			background: var(--wpext-dealpulse-primary-hover);
+			border-color: var(--wpext-dealpulse-primary-hover);
+		}
+	}
+
+	.at-btn.at-btn-primary,
+	.at-btn[class*='primary']:not(.at-btn-light):not(.at-btn-secondary) {
+		background: var(--wpext-dealpulse-primary);
+		border-color: var(--wpext-dealpulse-primary);
+
+		&:hover {
+			background: var(--wpext-dealpulse-primary-hover);
+			border-color: var(--wpext-dealpulse-primary-hover);
+		}
+	}
+
+	.at-card-body .at-btn.at-btn-primary {
+		background: var(--wpext-dealpulse-primary);
+		border-color: var(--wpext-dealpulse-primary);
+		color: #fff;
+	}
+}
+
+/* Full-height plugin admin: hide WP footer, use full content area. */
+body.wpext-dealpulse-admin-page {
+	#wpfooter {
+		display: none !important;
+	}
+
+	#wpbody-content {
+		padding-bottom: 0 !important;
+	}
+
+	#wpext-dealpulse {
+		&.at-box-szg.at-m,
+		&.at-wrp.at-box-szg.at-m {
+			margin: 0 !important;
+			max-width: none !important;
+			width: 100% !important;
+		}
+
+		.at-main {
+			flex: 1;
+			min-height: 0;
+		}
+	}
+
+	#wpext-dealpulse,
+	#wpext-dealpulse > .at-wrp {
+		display: flex;
+		flex-direction: column;
+		min-height: calc(100vh - 32px);
+		box-sizing: border-box;
+	}
+
+	@media screen and (max-width: 782px) {
+		#wpext-dealpulse,
+		#wpext-dealpulse > .at-wrp {
+			min-height: calc(100vh - 46px);
+		}
+	}
+
+	&.folded .wpext-dealpulse-settings-ui__footer {
+		left: 36px;
+	}
+
+	@media screen and (max-width: 960px) {
+		&.auto-fold .wpext-dealpulse-settings-ui__footer {
+			left: 36px;
+		}
+	}
+
+	@media screen and (max-width: 782px) {
+		.wpext-dealpulse-settings-ui__footer {
+			left: 0;
+		}
+	}
+}
+
+/* PHP-driven settings UI */
+.wpext-dealpulse-settings-ui {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	width: 100%;
+	box-sizing: border-box;
+
+	&.at-cont-sdbar-wrp > .at-row {
+		flex: 1;
+		min-height: 0;
+		align-items: stretch;
+	}
+
+	.at-col-10,
+	section.at-col-10 {
+		display: flex;
+		flex-direction: column;
+		min-height: 0;
+		flex: 1;
+	}
+	&__sidebar-inner {
+		padding-right: 12px;
+		border-right: 1px solid #c3c4c7;
+		min-height: 320px;
+	}
+
+	&__sidebar-title {
+		font-size: 13px;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.02em;
+		color: #1d2327;
+		margin: 0 0 12px;
+		padding-bottom: 8px;
+		border-bottom: 1px solid #dcdcde;
+	}
+
+	&__main {
+		padding: 8px 12px 24px;
+		max-width: 860px;
+		flex: 1;
+	}
+
+	&__page-title {
+		font-size: 23px;
+		font-weight: 400;
+		margin: 0 0 24px;
+		padding-bottom: 12px;
+		border-bottom: 1px solid #dcdcde;
+	}
+
+	&__subsection-tabs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 20px;
+		margin: -8px 0 24px;
+		padding-bottom: 0;
+		border-bottom: 1px solid #dcdcde;
+	}
+
+	&__subsection-tab {
+		position: relative;
+		margin: 0;
+		padding: 10px 2px 12px;
+		border: 0;
+		background: transparent;
+		font-size: 14px;
+		line-height: 1.4;
+		color: #646970;
+		cursor: pointer;
+		box-shadow: none;
+
+		&:hover {
+			color: #1d2327;
+		}
+
+		&:focus {
+			outline: 1px solid #2271b1;
+			outline-offset: 2px;
+		}
+
+		&.is-active {
+			color: #1d2327;
+			font-weight: 600;
+
+			&::after {
+				content: '';
+				position: absolute;
+				left: 0;
+				right: 0;
+				bottom: -1px;
+				height: 2px;
+				background: #2271b1;
+				border-radius: 1px 1px 0 0;
+			}
+		}
+	}
+
+	&__link-buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		align-items: center;
+	}
+
+	&__section {
+		margin-bottom: 32px;
+		padding-bottom: 24px;
+		border-bottom: 1px solid #f0f0f1;
+
+		&:last-child {
+			border-bottom: none;
+		}
+	}
+
+	&__section-title {
+		font-size: 14px;
+		font-weight: 600;
+		margin: 0 0 8px;
+		color: #1d2327;
+	}
+
+	&__section-desc {
+		margin: 0 0 16px;
+		color: #646970;
+		font-size: 13px;
+		line-height: 1.5;
+	}
+
+	&__table {
+		width: 100%;
+		margin: 0;
+
+		th {
+			width: 240px;
+			padding: 16px 12px 16px 0;
+			vertical-align: top;
+			font-weight: 400;
+		}
+
+		td {
+			padding: 12px 0;
+			vertical-align: middle;
+		}
+	}
+
+	&__fields {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	&__field {
+		max-width: 640px;
+	}
+
+	.components-radio-control__group-wrapper {
+		display: -webkit-inline-box;
+	}
+
+	&__footer {
+		position: fixed;
+		bottom: 0;
+		left: 160px;
+		right: 0;
+		z-index: 100;
+		padding: 16px 20px;
+		margin-top: 0;
+		background: #fff;
+		border-top: 1px solid #c3c4c7;
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 12px;
+		box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04);
+	}
+
+	&__content-pad {
+		padding-bottom: 88px;
+	}
+
+	&__footer-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px;
+	}
+
+	&__save-feedback {
+		margin: 0;
+	}
+
+	&__save-feedback--success {
+		margin-left: auto;
+		color: #008a20;
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 1.4;
+	}
+
+	&__save-feedback--error {
+		display: flex;
+		align-items: flex-start;
+		gap: 10px;
+		padding: 12px 14px;
+		border: 1px solid #f1aeb5;
+		border-radius: 4px;
+		background: #fcf0f1;
+		color: #b32d2e;
+	}
+
+	&__save-feedback-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 18px;
+		height: 18px;
+		border-radius: 50%;
+		background: #b32d2e;
+		color: #fff;
+		font-size: 12px;
+		font-weight: 700;
+		font-style: italic;
+		line-height: 1;
+	}
+
+	&__save-feedback-text {
+		margin: 0;
+		font-size: 13px;
+		line-height: 1.5;
+		color: #b32d2e;
+	}
+
+	&__color {
+		width: 48px;
+		height: 36px;
+		padding: 0;
+		border: 1px solid #8c8f94;
+		border-radius: 2px;
+		margin-right: 12px;
+		vertical-align: middle;
+	}
+
+	&__multiselect {
+		min-width: 280px;
+		min-height: 100px;
+		padding: 8px;
+		border: 1px solid #8c8f94;
+		border-radius: 2px;
+		font-size: 13px;
+	}
+
+	&__image {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+	}
+
+	&__html .description {
+		margin: 0;
+	}
+
+	&__shortcode-box {
+		margin-top: 8px;
+		padding: 12px 14px;
+		border: 1px solid #c3c4c7;
+		border-radius: 4px;
+		background: #f6f7f7;
+		font-size: 13px;
+		line-height: 1.55;
+
+		h4,
+		strong:first-child {
+			margin: 0 0 10px;
+			font-size: 13px;
+			font-weight: 600;
+			color: #1d2327;
+		}
+
+		ul {
+			margin: 0;
+			padding-left: 1.2em;
+		}
+
+		code {
+			font-size: 12px;
+			word-break: break-all;
+		}
+	}
+
+	&__loading,
+	&__error,
+	&__loading-inline {
+		padding: 24px;
+	}
+}
+
+/* Search + pills */
+.wpext-dealpulse-search-multi {
+	.components-base-control__label {
+		font-weight: 500;
+		color: #646970;
+	}
+
+	&__wrap {
+		position: relative;
+		max-width: 480px;
+	}
+
+	&__input-row {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 2px 10px;
+		border: 1px solid #c3c4c7;
+		border-radius: 6px;
+		background: #fff;
+		min-height: 38px;
+		box-sizing: border-box;
+	}
+
+	&__icon {
+		flex-shrink: 0;
+		width: 20px;
+		height: 20px;
+		font-size: 18px;
+		color: #787c82;
+		opacity: 0.85;
+	}
+
+	&__input {
+		flex: 1;
+		min-width: 0;
+		border: 0;
+		box-shadow: none;
+		margin: 0;
+		padding: 6px 0;
+		font-size: 13px;
+		line-height: 1.4;
+		background: transparent;
+
+		&:focus {
+			outline: none;
+			box-shadow: none;
+		}
+
+		&::placeholder {
+			color: #a7aaad;
+		}
+	}
+
+	&__dropdown {
+		list-style: none;
+		margin: 4px 0 0;
+		padding: 4px 0;
+		position: absolute;
+		left: 0;
+		right: 0;
+		z-index: 20;
+		max-height: 220px;
+		overflow-y: auto;
+		background: #fff;
+		border: 1px solid #c3c4c7;
+		border-radius: 6px;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+	}
+
+	&__dropdown-item--muted {
+		padding: 8px 12px;
+		font-size: 13px;
+		color: #646970;
+	}
+
+	&__suggest {
+		display: block;
+		width: 100%;
+		text-align: left;
+		padding: 8px 12px;
+		margin: 0;
+		border: 0;
+		background: transparent;
+		font-size: 13px;
+		line-height: 1.4;
+		cursor: pointer;
+		color: #1d2327;
+
+		&:hover,
+		&:focus-visible {
+			background: #f0f6fc;
+			outline: none;
+		}
+	}
+
+	&__pills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-top: 10px;
+	}
+
+	&__pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: 4px 4px 4px 10px;
+		background: #e5f2ff;
+		border-radius: 999px;
+		font-size: 13px;
+		line-height: 1.4;
+		color: #1d2327;
+		border: 1px solid #c7e0ff;
+	}
+
+	&__pill-label {
+		max-width: 240px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	&__pill-remove {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 22px;
+		height: 22px;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: #1d2327;
+		color: #fff;
+		font-size: 14px;
+		line-height: 1;
+		cursor: pointer;
+		flex-shrink: 0;
+
+		&:hover,
+		&:focus-visible {
+			background: #000;
+			outline: none;
+		}
+	}
+}
+
+.wpext-dealpulse-rules {
+	padding: 8px 12px 48px;
+	max-width: 720px;
+
+	&__title {
+		font-size: 23px;
+		font-weight: 400;
+		margin: 0 0 16px;
+		padding-bottom: 12px;
+		border-bottom: 1px solid #dcdcde;
+	}
+
+	&__error {
+		color: #b32d2e;
+	}
+
+	&__list {
+		margin: 0;
+		padding-left: 1.25em;
+	}
+}
+
+/* Deals */
+.wpext-dealpulse-dashboard {
+	margin: 0 0 24px;
+
+	&__header {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 16px;
+		margin-bottom: 16px;
+	}
+
+	&__title {
+		margin: 0 0 4px;
+		font-size: 20px;
+		font-weight: 600;
+		color: #1d2327;
+	}
+
+	&__lead {
+		margin: 0;
+		color: #646970;
+		font-size: 13px;
+	}
+
+	&__actions {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		flex-shrink: 0;
+	}
+
+	&__error {
+		color: #b32d2e;
+		margin: 0 0 12px;
+	}
+
+	&__loading {
+		display: flex;
+		justify-content: center;
+		padding: 32px 0;
+	}
+
+	&__table-wrap {
+		background: #fff;
+		border: 1px solid #c3c4c7;
+		box-shadow: 0 1px 1px rgba( 0, 0, 0, 0.04 );
+		overflow-x: auto;
+	}
+
+	&__table {
+		margin: 0;
+		border: 0;
+		width: 100%;
+
+		thead th,
+		tbody td {
+			padding: 12px 16px;
+			vertical-align: middle;
+		}
+
+		thead th {
+			font-size: 13px;
+			font-weight: 600;
+			color: #1d2327;
+			background: #f6f7f7;
+			border-bottom: 1px solid #c3c4c7;
+		}
+
+		tbody td {
+			font-size: 13px;
+			color: #50575e;
+			border-bottom: 1px solid #f0f0f1;
+		}
+
+		tbody tr:last-child td {
+			border-bottom: 0;
+		}
+	}
+
+	&__col-status {
+		width: 28%;
+	}
+
+	&__col-count {
+		width: 18%;
+	}
+
+	&__col-action {
+		width: auto;
+	}
+
+	&__status {
+		display: inline-block;
+		font-size: 12px;
+		font-weight: 500;
+		line-height: 1.4;
+		padding: 3px 10px;
+		border-radius: 4px;
+
+		&--total {
+			color: #1d2327;
+			background: #f0f0f1;
+		}
+
+		&--active {
+			color: #00a32a;
+			background: #edfaef;
+		}
+
+		&--inactive {
+			color: #646970;
+			background: #f0f0f1;
+		}
+
+		&--running {
+			color: #2271b1;
+			background: #f0f6fc;
+		}
+
+		&--scheduled {
+			color: #9963e1;
+			background: #f3edfc;
+		}
+
+		&--finished {
+			color: #996800;
+			background: #fcf9e8;
+		}
+	}
+
+	&__count {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 2.25em;
+		font-size: 13px;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		padding: 4px 12px;
+		border-radius: 999px;
+
+		&--total {
+			color: #1d2327;
+			background: #f0f0f1;
+		}
+
+		&--active {
+			color: #00a32a;
+			background: #edfaef;
+		}
+
+		&--inactive {
+			color: #646970;
+			background: #f0f0f1;
+		}
+
+		&--running {
+			color: #2271b1;
+			background: #f0f6fc;
+		}
+
+		&--scheduled {
+			color: #9963e1;
+			background: #f3edfc;
+		}
+
+		&--finished {
+			color: #996800;
+			background: #fcf9e8;
+		}
+	}
+
+	&__link {
+		color: #2271b1;
+		font-weight: 500;
+		text-decoration: none;
+
+		&:hover {
+			color: #135e96;
+			text-decoration: underline;
+		}
+	}
+}
+
+/* Overview KPI grid */
+.wpext-dealpulse-overview {
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat( 4, minmax( 0, 1fr ) );
+		background: #fff;
+		border: 1px solid #c3c4c7;
+		border-radius: 4px;
+		box-shadow: 0 1px 1px rgba( 0, 0, 0, 0.04 );
+		overflow: hidden;
+
+		@media ( max-width: 1100px ) {
+			grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+		}
+
+		@media ( max-width: 600px ) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	&__card {
+		padding: 20px 24px;
+		border-right: 1px solid #e8e8e8;
+		border-bottom: 1px solid #e8e8e8;
+		min-height: 110px;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+
+		&:nth-child( 4n ) {
+			border-right: 0;
+		}
+
+		@media ( max-width: 1100px ) {
+			&:nth-child( 4n ) {
+				border-right: 1px solid #e8e8e8;
+			}
+
+			&:nth-child( 2n ) {
+				border-right: 0;
+			}
+		}
+
+		@media ( max-width: 600px ) {
+			border-right: 0 !important;
+		}
+	}
+
+	&__card-head {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin-bottom: 12px;
+	}
+
+	&__icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		border-radius: 50%;
+		background: #f0f0f1;
+		color: #7c5cfc;
+		flex-shrink: 0;
+	}
+
+	&__label {
+		font-size: 13px;
+		color: #646970;
+		line-height: 1.3;
+	}
+
+	&__value {
+		font-size: 28px;
+		font-weight: 600;
+		color: #1d2327;
+		line-height: 1.1;
+		font-variant-numeric: tabular-nums;
+	}
+}
+
+.wpext-dealpulse-lang-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 16px;
+	padding: 0;
+
+	&__pill {
+		appearance: none;
+		border: 1px solid #c3c4c7;
+		background: #f6f7f7;
+		color: #2271b1;
+		border-radius: 4px;
+		cursor: pointer;
+		font-size: 13px;
+		line-height: 1.4;
+		padding: 6px 14px;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+		&:hover {
+			background: #f0f0f1;
+			border-color: #8c8f94;
+		}
+
+		&.is-active {
+			background: #2271b1;
+			border-color: #2271b1;
+			color: #fff;
+		}
+
+		&:focus {
+			box-shadow: 0 0 0 1px #fff, 0 0 0 3px #2271b1;
+			outline: none;
+		}
+	}
+
+	&__dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		flex-shrink: 0;
+
+		&.is-on {
+			background: #00a32a;
+		}
+
+		&.is-off {
+			background: #c3c4c7;
+		}
+	}
+}
+
+.wpext-dealpulse-deals {
+	&__lang-tabs {
+		margin-bottom: 20px;
+	}
+	&__toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px 24px;
+		margin-bottom: 20px;
+		padding-bottom: 12px;
+		border-bottom: 1px solid #dcdcde;
+	}
+
+	&__toolbar-start {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	&__back,
+	&__close {
+		font-size: 13px;
+		text-decoration: none;
+	}
+
+	&__page-title {
+		flex: 1;
+		font-size: 23px;
+		font-weight: 400;
+		margin: 0;
+		min-width: 200px;
+	}
+
+	&__toolbar-actions {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin-left: auto;
+	}
+
+	&__body {
+		display: block;
+
+		&--with-sidebar {
+			display: grid;
+			grid-template-columns: 200px 1fr;
+			gap: 24px;
+			align-items: start;
+		}
+	}
+
+	&__sidebar {
+		border-right: 1px solid #dcdcde;
+		padding-right: 16px;
+	}
+
+	&__tabs ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__tab {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		width: 100%;
+		margin: 0 0 4px;
+		padding: 10px 12px;
+		border: 0;
+		border-radius: 4px;
+		background: transparent;
+		text-align: left;
+		font-size: 13px;
+		cursor: pointer;
+		color: #1d2327;
+
+		&:hover:not(:disabled) {
+			background: #f0f0f1;
+		}
+
+		&.is-active {
+			background: #2271b1;
+			color: #fff;
+		}
+
+		&:disabled {
+			opacity: 0.55;
+			cursor: not-allowed;
+		}
+	}
+
+	&__tab-lock {
+		font-size: 11px;
+	}
+
+	&__main {
+		min-width: 0;
+	}
+
+	&__table {
+		width: 100%;
+		margin-top: 8px;
+
+		.wpext-dealpulse-deals__row-link {
+			text-decoration: none;
+		}
+	}
+
+	&__status {
+		display: inline-block;
+		padding: 2px 8px;
+		border-radius: 3px;
+		font-size: 12px;
+		background: #f0f0f1;
+
+		&--active {
+			background: #d5f5e3;
+			color: #1e4620;
+		}
+
+		&--paused {
+			background: #fcf3cf;
+		}
+	}
+
+	&__error {
+		color: #b32d2e;
+	}
+
+	&__empty {
+		padding: 24px 0;
+	}
+
+	&__title-input input {
+		font-size: 1.4em;
+		height: auto;
+		padding: 8px 12px;
+	}
+
+	&__meta-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 16px 24px;
+		margin: 16px 0 24px;
+		max-width: 480px;
+	}
+
+	&__settings-metabox {
+		border: 1px solid #c3c4c7;
+		background: #fff;
+		box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+	}
+
+	&__panel {
+		padding: 16px 20px 24px;
+
+		&--empty {
+			color: #646970;
+		}
+	}
+}
+
+/* Rules builder — filters layout */
+.wpext-dealpulse-rules-builder {
+	padding: 0;
+
+	&__card {
+		background: #fff;
+		border: 1px solid #dcdcde;
+		border-radius: 8px;
+		box-shadow: 0 1px 2px rgba( 0, 0, 0, 0.04 );
+		overflow: hidden;
+	}
+
+	&__card-head {
+		padding: 16px 20px;
+		border-bottom: 1px solid #f0f0f1;
+	}
+
+	&__card-title {
+		margin: 0 0 4px;
+		font-size: 15px;
+		font-weight: 600;
+		color: #1d2327;
+	}
+
+	&__card-desc {
+		margin: 0;
+		font-size: 13px;
+	}
+
+	&__groups {
+		padding: 20px;
+		min-width: 0;
+	}
+
+	&__group-wrap {
+		& + & {
+			margin-top: 0;
+		}
+	}
+
+	&__block {
+		background: #fafafa;
+		border: 1px solid #e8e8e8;
+		border-radius: 8px;
+		padding: 16px;
+	}
+
+	&__condition-wrap {
+		& + & {
+			margin-top: 0;
+		}
+	}
+
+	&__logic-divider {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin: 14px 0;
+		position: relative;
+
+		&::before {
+			content: '';
+			position: absolute;
+			left: 0;
+			right: 0;
+			top: 50%;
+			height: 1px;
+			background: #dcdcde;
+			z-index: 0;
+		}
+
+		span {
+			position: relative;
+			z-index: 1;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-width: 36px;
+			height: 24px;
+			padding: 0 10px;
+			font-size: 11px;
+			font-weight: 600;
+			letter-spacing: 0.02em;
+			color: #50575e;
+			background: #fff;
+			border: 1px solid #dcdcde;
+			border-radius: 12px;
+		}
+
+		&--or {
+			margin: 20px 0;
+		}
+	}
+
+	&__condition {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 12px;
+		background: #fff;
+		border: 1px solid #e8e8e8;
+		border-radius: 6px;
+		padding: 14px 16px;
+	}
+
+	&__condition-col {
+		flex: 1 1 160px;
+		min-width: 0;
+
+		.components-base-control {
+			margin-bottom: 0;
+		}
+
+		&--for {
+			flex: 1 1 200px;
+			max-width: 240px;
+		}
+
+		&--operator {
+			flex: 1 1 180px;
+			max-width: 220px;
+			padding-top: 22px;
+		}
+
+		&--value {
+			flex: 2 1 260px;
+		}
+	}
+
+	&__condition-label {
+		display: block;
+		margin-bottom: 6px;
+		font-size: 12px;
+		font-weight: 500;
+		color: #646970;
+	}
+
+	&__value-fields {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		min-width: 0;
+	}
+
+	&__value-summary {
+		margin: 0;
+		padding: 8px 0;
+		font-size: 13px;
+		color: #50575e;
+		font-style: italic;
+	}
+
+	&__value-empty {
+		color: #a7aaad;
+		font-size: 13px;
+	}
+
+	&__condition-remove {
+		flex: 0 0 auto;
+		align-self: center;
+		padding-top: 18px;
+
+		.components-button {
+			color: #646970;
+
+			&:hover {
+				color: #b32d2e;
+			}
+		}
+	}
+
+	&__add-btn {
+		width: 100%;
+		margin-top: 14px;
+		justify-content: center;
+		border-style: dashed !important;
+		border-color: #c3c4c7 !important;
+		background: transparent !important;
+		color: #2271b1 !important;
+		font-weight: 500;
+		min-height: 40px;
+
+		&:hover {
+			border-color: #2271b1 !important;
+			background: #f6f7f7 !important;
+		}
+
+		&--or {
+			margin-top: 20px;
+		}
+	}
+
+	&__footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 12px;
+		padding: 14px 20px;
+		border-top: 1px solid #f0f0f1;
+		background: #fafafa;
+	}
+
+}
+
+.wpext-dealpulse-rules-panel {
+	&__summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-bottom: 16px;
+		padding: 12px 16px;
+		background: #fff;
+		border: 1px solid #dcdcde;
+		border-radius: 6px;
+	}
+
+	&__summary-text {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+
+		strong {
+			font-size: 13px;
+			color: #1d2327;
+		}
+
+		.description {
+			font-size: 12px;
+		}
+	}
+}
+
+/* Deal listing */
+.wpext-dealpulse-deal-list {
+	&__title {
+		font-size: 20px;
+		font-weight: 600;
+		margin: 0 0 16px;
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+	}
+
+	&__count {
+		font-size: 14px;
+		font-weight: 400;
+		color: #646970;
+	}
+
+	&__toolbar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		width: 100%;
+		margin-bottom: 16px;
+		padding-bottom: 12px;
+		border-bottom: 1px solid #dcdcde;
+	}
+
+	&__toolbar-left {
+		flex: 0 0 auto;
+
+		.components-select-control {
+			min-width: 160px;
+			margin-bottom: 0;
+		}
+	}
+
+	&__import-input {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect( 0, 0, 0, 0 );
+		white-space: nowrap;
+		border: 0;
+	}
+
+	&__toolbar-right {
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 8px;
+		flex: 0 0 auto;
+		margin-left: auto;
+
+		.components-button {
+			margin: 0;
+			white-space: nowrap;
+		}
+
+	}
+
+	&__filters {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		margin-bottom: 16px;
+		padding-bottom: 12px;
+		border-bottom: 1px solid #dcdcde;
+	}
+
+	&__status-tabs {
+		display: flex;
+		gap: 4px;
+	}
+
+	&__status-tab {
+		margin: 0;
+		padding: 8px 14px;
+		border: 0;
+		border-bottom: 2px solid transparent;
+		background: transparent;
+		font-size: 13px;
+		color: #646970;
+		cursor: pointer;
+
+		&.is-active {
+			color: #2271b1;
+			border-bottom-color: #2271b1;
+			font-weight: 600;
+		}
+	}
+
+	&__filters-right {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		min-width: 280px;
+
+		.components-search-control {
+			min-width: 200px;
+		}
+	}
+
+	&__bulk-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 12px 16px;
+		background: #f0f6fc;
+		border-bottom: 1px solid #c3c4c7;
+	}
+
+	&__bulk-left {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+
+	&__bulk-count {
+		font-size: 13px;
+		font-weight: 500;
+		color: #1d2327;
+	}
+
+	&__bulk-clear.components-button.is-link {
+		color: #2271b1;
+		text-decoration: none;
+		padding: 0;
+		min-height: auto;
+
+		&:hover {
+			color: #135e96;
+		}
+	}
+
+	&__bulk-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+
+	}
+
+	&__col-select {
+		width: 72px;
+		padding: 10px 8px 10px 12px !important;
+	}
+
+	&__row-select {
+		display: flex;
+		align-items: center;
+		gap: 2px;
+	}
+
+	&__table-wrap {
+		background: #fff;
+		border: 1px solid #c3c4c7;
+		box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+		overflow-x: auto;
+	}
+
+	&__list-wrap {
+		background: transparent;
+	}
+
+	&__rows {
+		margin: 0;
+	}
+
+	&__row {
+		&.is-selected {
+			background: #f0f6fc;
+		}
+
+		.wpext-dealpulse-elements-row__header {
+			align-items: flex-start;
+		}
+
+		a.wpext-dealpulse-elements-row__title {
+			text-decoration: none;
+			font-weight: 500;
+
+			&:hover {
+				color: #135e96;
+				text-decoration: underline;
+			}
+		}
+	}
+
+	&__row-select {
+		display: flex;
+		align-items: center;
+		flex-shrink: 0;
+		gap: 2px;
+		margin-right: 8px;
+		padding-top: 2px;
+	}
+
+	&__row-meta {
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		max-width: 42%;
+	}
+
+	&__empty {
+		margin: 0;
+		padding: 24px 16px;
+		color: #646970;
+		background: #fff;
+		border: 1px solid #dcdcde;
+		border-radius: 4px;
+	}
+
+	@media (max-width: 960px) {
+		&__row-meta {
+			max-width: none;
+			width: 100%;
+			justify-content: flex-start;
+			margin-top: 8px;
+		}
+
+		&__row .wpext-dealpulse-elements-row__header {
+			flex-wrap: wrap;
+		}
+	}
+
+	&__table {
+		margin: 0;
+		border: 0;
+		width: 100%;
+		table-layout: auto;
+
+		.check-column {
+			width: 2.2em;
+			padding: 10px 0 10px 12px;
+		}
+
+		thead th,
+		tbody td {
+			padding: 12px 10px;
+			vertical-align: middle;
+		}
+
+		thead th {
+			font-size: 13px;
+			font-weight: 600;
+			color: #1d2327;
+			white-space: nowrap;
+		}
+
+		tbody tr.is-selected {
+			background: #f0f6fc;
+		}
+
+		.wpext-dealpulse-deal-list__name {
+			text-decoration: none;
+			color: #2271b1;
+
+			&:hover strong {
+				text-decoration: underline;
+			}
+		}
+	}
+
+	&__deal-meta {
+		font-size: 13px;
+		color: #50575e;
+		line-height: 1.45;
+	}
+
+	&__col-deal {
+		font-size: 13px;
+		color: #50575e;
+		line-height: 1.45;
+		min-width: 120px;
+	}
+
+	&__col-elements {
+		min-width: 140px;
+	}
+
+	&__col-status {
+		min-width: 96px;
+		white-space: nowrap;
+	}
+
+	&__col-timer {
+		min-width: 108px;
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__col-priority {
+		width: 72px;
+		text-align: center;
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__status {
+		display: inline-block;
+		font-size: 12px;
+		font-weight: 500;
+		padding: 2px 8px;
+		border-radius: 3px;
+
+		&--active,
+		&--1 {
+			color: #00a32a;
+			background: #edfaef;
+		}
+
+		&--inactive,
+		&--0 {
+			color: #646970;
+			background: #f0f0f1;
+		}
+
+		&--running,
+		&--2 {
+			color: #2271b1;
+			background: #f0f6fc;
+		}
+
+		&--scheduled,
+		&--3 {
+			color: #9963e1;
+			background: #f3edfc;
+		}
+
+		&--finished,
+		&--4 {
+			color: #996800;
+			background: #fcf9e8;
+		}
+
+		&--countdown {
+			font-variant-numeric: tabular-nums;
+			min-width: 4.5em;
+			text-align: center;
+		}
+	}
+
+	&__timer {
+		display: inline-block;
+		font-size: 12px;
+		font-weight: 500;
+		padding: 2px 8px;
+		border-radius: 3px;
+		color: #2271b1;
+		background: #f0f6fc;
+		font-variant-numeric: tabular-nums;
+		min-width: 4.5em;
+		text-align: center;
+
+		&--countdown {
+			font-weight: 600;
+		}
+
+		&--expired {
+			color: #996800;
+			background: #fcf9e8;
+			font-weight: 500;
+		}
+	}
+
+	&__element-tags,
+	.wpext-dealpulse-element-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		align-items: center;
+
+		&__empty {
+			color: #646970;
+		}
+
+		&__tag {
+			display: inline-flex;
+			align-items: center;
+			font-size: 12px;
+			font-weight: 500;
+			line-height: 1;
+			padding: 4px 8px;
+			color: #2271b1;
+			background: #f2f2f2;
+			border-radius: 23px;
+			white-space: nowrap;
+		}
+	}
+
+	&__loading {
+		padding: 24px;
+	}
+}
+
+/* Deal tab fields */
+.wpext-dealpulse-deals__tabs-heading {
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #646970;
+	margin: 0 0 12px;
+	padding: 0 12px;
+}
+
+.wpext-dealpulse-deal-fields {
+	.wpext-dealpulse-store-time-notice {
+		margin: 0 4px 16px;
+		padding: 10px 12px;
+		background: #f0f6fc;
+		border: 1px solid #c5d9ed;
+		border-radius: 4px;
+		color: #1d2327;
+
+		strong {
+			font-weight: 600;
+		}
+	}
+
+	&__section {
+		margin-bottom: 24px;
+	}
+
+	&__section-title {
+		margin: 0 0 8px;
+		font-size: 14px;
+		font-weight: 600;
+		padding: 0 4px;
+	}
+
+	&__section-desc {
+		margin: 0 0 16px;
+		padding: 0 4px;
+	}
+
+	&__table {
+		width: 100%;
+		margin: 0;
+
+		th {
+			width: 220px;
+			padding: 16px 12px 16px 0;
+			vertical-align: top;
+			font-weight: 400;
+		}
+
+		td {
+			padding: 12px 0;
+			vertical-align: top;
+		}
+	}
+
+	&__color {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+
+		input[type='color'] {
+			width: 48px;
+			height: 36px;
+			padding: 2px;
+			border: 1px solid #8c8f94;
+			border-radius: 4px;
+		}
+	}
+
+	&__row--help td {
+		padding-top: 4px;
+		padding-bottom: 4px;
+	}
+
+	&__help .dashicons {
+		margin-right: 4px;
+		color: #646970;
+	}
+
+	&__grid {
+		display: grid;
+		gap: 12px;
+		width: 100%;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+	}
+
+	&__col {
+		min-width: 0;
+
+		.components-base-control,
+		.components-text-control__input,
+		.components-select-control__input {
+			max-width: 100%;
+		}
+
+		input[type='date'],
+		input[type='time'] {
+			min-height: 36px;
+			padding: 6px 10px;
+			border: 1px solid #8c8f94;
+			border-radius: 4px;
+			background: #fff;
+			color: #1d2327;
+			font-size: 14px;
+			line-height: 1.4;
+			width: 100%;
+			box-sizing: border-box;
+
+			&:focus {
+				border-color: #2271b1;
+				box-shadow: 0 0 0 1px #2271b1;
+				outline: 2px solid transparent;
+			}
+		}
+	}
+
+	&__col--1,
+	&__col-1 {
+		grid-column: span 12;
+	}
+
+	&__col--2,
+	&__col-2 {
+		grid-column: span 6;
+	}
+
+	&__col--3,
+	&__col-3 {
+		grid-column: span 4;
+	}
+
+	&__col--4,
+	&__col-4 {
+		grid-column: span 3;
+	}
+
+	&__col--6,
+	&__col-6 {
+		grid-column: span 2;
+	}
+
+	&__row--grid td {
+		padding-top: 12px;
+		padding-bottom: 12px;
+	}
+
+	@media (max-width: 782px) {
+		&__col--2,
+		&__col-2,
+		&__col--3,
+		&__col-3,
+		&__col--4,
+		&__col-4,
+		&__col--6,
+		&__col-6 {
+			grid-column: span 12;
+		}
+	}
+}
+
+.wpext-dealpulse-elements {
+	&__intro {
+		margin: 0 0 16px;
+	}
+
+	&-list {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	&__rules {
+		margin-top: 28px;
+		padding-top: 20px;
+		border-top: 1px solid #dcdcde;
+	}
+
+	&__rules-heading {
+		margin-bottom: 12px;
+		padding: 0;
+	}
+
+	&__rules-row {
+		cursor: pointer;
+
+		.wpext-dealpulse-elements-row__title {
+			cursor: pointer;
+		}
+
+		&:hover .wpext-dealpulse-elements-row__title {
+			color: #135e96;
+		}
+
+		&:focus-visible {
+			outline: 2px solid #2271b1;
+			outline-offset: 2px;
+		}
+	}
+
+	.wpext-dealpulse-rule-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		align-items: center;
+
+		&__empty {
+			color: #646970;
+			font-size: 12px;
+		}
+
+		&__tag {
+			display: inline-flex;
+			align-items: center;
+			font-size: 12px;
+			font-weight: 500;
+			line-height: 1;
+			padding: 4px 8px;
+			color: #50575e;
+			background: #ececec;
+			border-radius: 23px;
+			white-space: nowrap;
+		}
+	}
+}
+
+.wpext-dealpulse-elements-row {
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+	&.is-active:not(.is-expanded) {
+		border-color: #2271b1;
+		box-shadow: inset 3px 0 0 #2271b1;
+	}
+
+	&.is-expanded {
+		border-color: #c3c4c7;
+	}
+
+
+	&__header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 12px 16px;
+	}
+
+	&__main {
+		flex: 1;
+		min-width: 0;
+	}
+
+	&__title {
+		display: block;
+		padding: 0;
+		margin: 0;
+		border: 0;
+		background: none;
+		color: #2271b1;
+		font-size: 15px;
+		font-weight: 500;
+		line-height: 1.5;
+		text-align: left;
+		cursor: pointer;
+
+		&:hover {
+			color: #135e96;
+		}
+	}
+
+	&__subtitle {
+		margin: 2px 0 0;
+		color: #646970;
+		font-size: 13px;
+		line-height: 1.4;
+	}
+
+	&__actions {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		flex-shrink: 0;
+	}
+
+	&__show {
+		margin: 0;
+
+		.components-base-control__field {
+			margin-bottom: 0;
+		}
+	}
+
+	&__edit.components-button {
+		min-height: 32px;
+		min-width: 32px;
+		padding-left: 8px;
+		padding-right: 8px;
+	}
+
+	&__body {
+		padding: 0 16px 16px;
+		border-top: 1px solid #f0f0f1;
+
+		.wpext-dealpulse-deal-fields__section-title {
+			display: none;
+		}
+
+		.wpext-dealpulse-deal-fields__section-desc {
+			margin-top: 12px;
+		}
+
+		&--with-preview {
+			padding-right: 0;
+		}
+	}
+
+	&__preview-btn.components-button {
+		white-space: nowrap;
+	}
+}
+
+.wpext-dealpulse-deal-fs__canvas--elements-preview {
+	padding-right: calc(
+		var( --wpext-dealpulse-elements-preview-width, 420px ) + 24px
+	);
+	transition: padding-right 0.2s ease;
+}
+
+body.wpext-dealpulse-elements-live-dock--resizing {
+	cursor: ew-resize;
+	user-select: none;
+}
+
+.wpext-dealpulse-elements-live-dock {
+	position: fixed;
+	top: 88px;
+	right: 0;
+	bottom: 65px;
+	width: var( --wpext-dealpulse-elements-preview-width, 420px );
+	z-index: 100002;
+	display: flex;
+	flex-direction: column;
+	background: #fff;
+	border-left: 1px solid #dcdcde;
+	box-shadow: -6px 0 24px rgba( 0, 0, 0, 0.08 );
+
+	@media screen and (max-width: 782px) {
+		top: 102px;
+	}
+
+	&__resize {
+		position: absolute;
+		top: 0;
+		left: -6px;
+		bottom: 0;
+		width: 12px;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		cursor: ew-resize;
+		z-index: 2;
+
+		&::before {
+			content: '';
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			width: 4px;
+			height: 48px;
+			border-radius: 999px;
+			background: #c3c4c7;
+			transform: translate( -50%, -50% );
+			transition: background 0.15s ease;
+		}
+
+		&:hover::before,
+		&:focus-visible::before {
+			background: #2271b1;
+		}
+	}
+
+	&__header {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 8px;
+		flex-shrink: 0;
+		padding: 12px 12px 12px 16px;
+		border-bottom: 1px solid #f0f0f1;
+		background: #f6f7f7;
+	}
+
+	&__header-main {
+		min-width: 0;
+	}
+
+	&__title {
+		margin: 0;
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: #50575e;
+	}
+
+	&__width {
+		margin: 4px 0 0;
+		font-size: 11px;
+		line-height: 1.35;
+		color: #646970;
+	}
+
+	&__close.components-button {
+		min-width: 32px;
+		height: 32px;
+		padding: 0;
+		flex-shrink: 0;
+	}
+
+	&__body {
+		flex: 1;
+		overflow: auto;
+		padding: 16px;
+	}
+}
+
+.wpext-dealpulse-elements-preview-dock {
+	&__hint {
+		margin: 0 0 14px;
+		font-size: 12px;
+		line-height: 1.45;
+		color: #646970;
+	}
+
+	.wpext-dealpulse-timer-preview,
+	.wpext-dealpulse-bar-preview {
+		padding: 24px 20px;
+		border: 1px solid #dcdcde;
+		border-radius: 6px;
+		background: #fff;
+		max-width: none;
+		width: 100%;
+		box-sizing: border-box;
+	}
+
+	&--timer .wpext-dealpulse-timer-wrap {
+		width: 100%;
+	}
+
+	&--timer .wpext-dealpulse-timer,
+	&--timer .wpext-dealpulse-timer__clock {
+		width: 100%;
+	}
+
+	&--timer .wpext-dealpulse-timer-wrap:not( .wpext-dealpulse-timer-wrap--vertical ) .wpext-dealpulse-timer__units {
+		justify-content: flex-start;
+		flex-wrap: wrap;
+		width: 100%;
+	}
+
+	&--timer .wpext-dealpulse-timer-wrap--vertical .wpext-dealpulse-timer__units {
+		flex-direction: column;
+		align-items: stretch;
+		max-width: 280px;
+		width: 100%;
+	}
+
+	&--bar .wpext-dealpulse-bar-preview {
+		padding: 20px 12px;
+	}
+
+}
+
+@media (max-width: 1200px) {
+	.wpext-dealpulse-deal-fs__canvas--elements-preview {
+		padding-right: 24px;
+	}
+
+	.wpext-dealpulse-elements-live-dock {
+		top: auto;
+		right: 16px;
+		left: 16px;
+		bottom: 80px;
+		width: auto !important;
+		max-height: 48vh;
+		border: 1px solid #dcdcde;
+		border-radius: 6px;
+		box-shadow: 0 8px 24px rgba( 0, 0, 0, 0.15 );
+
+		&__resize {
+			display: none;
+		}
+
+		&__width {
+			display: none;
+		}
+	}
+}
+
+.wpext-dealpulse-enable-field {
+	margin: 0;
+
+	.components-base-control__field {
+		margin-bottom: 0;
+	}
+}
+
+.wpext-dealpulse-show-hide,
+.wpext-dealpulse-yes-no,
+.wpext-dealpulse-schedule-type,
+.wpext-dealpulse-inline-radio {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+
+}
+
+.wpext-dealpulse-inline-radio__option {
+	white-space: nowrap;
+}
+
+/* Deal radio fields — horizontal inline options (Timer skin, edges, etc.). */
+.wpext-dealpulse-deal-fields .wpext-dealpulse-radio-inline {
+	.components-base-control__field {
+		margin-bottom: 0;
+	}
+
+	.components-radio-control__group-wrapper,
+	.components-radio-control__group,
+	.components-v-stack.components-radio-control__group {
+		display: flex !important;
+		flex-direction: row !important;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px 20px;
+	}
+
+	.components-radio-control__option {
+		margin: 0 !important;
+	}
+}
+
+.wpext-dealpulse-start-schedule {
+	max-width: 420px;
+
+	&__custom {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 12px;
+		margin-top: 8px;
+	}
+
+	&__preview {
+		margin-top: 12px;
+		padding: 10px 12px;
+		background: #f6f7f7;
+		border-left: 3px solid #2271b1;
+		border-radius: 2px;
+	}
+}
+
+.wpext-dealpulse-field-label,
+.wpext-dealpulse-section-label {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 4px;
+	max-width: 100%;
+}
+
+.wpext-dealpulse-field-help {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: #646970;
+	cursor: help;
+	vertical-align: middle;
+
+	.dashicons {
+		width: 16px;
+		height: 16px;
+		font-size: 16px;
+	}
+
+	&:hover,
+	&:focus-visible {
+		color: #2271b1;
+	}
+}
+
+
+
+
+/* Full-screen single deal */
+body.wpext-dealpulse-deal-fullscreen {
+	#wpcontent,
+	#wpbody-content {
+		padding-left: 0 !important;
+		margin-left: 0 !important;
+	}
+
+	#wpbody-content {
+		padding-bottom: 0;
+	}
+
+	#adminmenuback,
+	#adminmenuwrap {
+		display: none;
+	}
+
+	#wpfooter {
+		display: none;
+	}
+
+	.auto-fold #wpcontent {
+		margin-left: 0 !important;
+	}
+}
+
+.wpext-dealpulse-root--deal-fs {
+	margin: 0 !important;
+	padding: 0 !important;
+	max-width: none !important;
+	width: 100% !important;
+}
+
+.wpext-dealpulse-main--deal-fs {
+	margin: 0 !important;
+	padding: 0 !important;
+	max-width: none !important;
+}
+
+.wpext-dealpulse-deal-fs {
+	position: fixed;
+	z-index: 100000;
+	top: 32px;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	flex-direction: column;
+	background: #f6f7f7;
+	overflow: hidden;
+
+	@media screen and (max-width: 782px) {
+		top: 46px;
+	}
+
+	&__header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		min-height: 56px;
+		padding: 0 20px;
+		background: #fff;
+		border-bottom: 1px solid #dcdcde;
+		flex-shrink: 0;
+	}
+
+	&__header-left {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		min-width: 0;
+		flex: 1;
+	}
+
+	&__title {
+		margin: 0;
+		font-size: 16px;
+		font-weight: 600;
+		color: #1d2327;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	&__title-input {
+		flex: 1;
+		min-width: 200px;
+		max-width: 560px;
+		margin: 0 !important;
+
+		.components-text-control__input {
+			border: 0;
+			box-shadow: none;
+			background: transparent;
+			font-size: 16px;
+			font-weight: 600;
+			color: #1d2327;
+			padding: 4px 8px;
+			height: auto;
+			min-height: 36px;
+
+			&:focus {
+				border: 1px solid #2271b1;
+				box-shadow: 0 0 0 1px #2271b1;
+				background: #fff;
+			}
+		}
+	}
+
+	&__header-right {
+		display: flex;
+		align-items: center;
+		flex-shrink: 0;
+		margin-left: auto;
+	}
+
+	&__header-toolbar {
+		display: inline-flex;
+		align-items: center;
+		gap: 0;
+		min-height: 40px;
+		padding: 0 4px 0 0;
+		background: #f6f7f7;
+		border: 1px solid #dcdcde;
+		border-radius: 6px;
+		box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+	}
+
+	&__toolbar-group {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 0 12px;
+		min-height: 38px;
+	}
+
+	&__toolbar-divider {
+		align-self: stretch;
+		width: 1px;
+		min-height: 24px;
+		margin: 7px 0;
+		background: #dcdcde;
+		flex-shrink: 0;
+	}
+
+	&__priority {
+		flex-shrink: 0;
+	}
+
+	&__priority-label {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		margin: 0;
+		font-size: 11px;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		color: #646970;
+		line-height: 1;
+		white-space: nowrap;
+
+		label {
+			margin: 0;
+			cursor: pointer;
+		}
+
+		.wpext-dealpulse-field-help {
+			margin: 0;
+			padding: 0;
+			width: 16px;
+			height: 16px;
+			min-width: 16px;
+
+			.dashicons {
+				font-size: 14px;
+				width: 14px;
+				height: 14px;
+			}
+		}
+	}
+
+	&__priority-field {
+		box-sizing: border-box;
+		width: 52px;
+		height: 30px;
+		padding: 0 6px;
+		margin: 0;
+		border: 1px solid #c3c4c7;
+		border-radius: 4px;
+		background: #fff;
+		color: #1d2327;
+		font-size: 13px;
+		font-weight: 600;
+		line-height: 28px;
+		text-align: center;
+		font-variant-numeric: tabular-nums;
+
+		&:focus {
+			border-color: #2271b1;
+			box-shadow: 0 0 0 1px #2271b1;
+			outline: none;
+		}
+
+		&::-webkit-outer-spin-button,
+		&::-webkit-inner-spin-button {
+			-webkit-appearance: none;
+			margin: 0;
+		}
+
+		-moz-appearance: textfield;
+		appearance: textfield;
+	}
+
+	&__status {
+		flex-shrink: 0;
+		gap: 10px;
+	}
+
+	&__status-label {
+		font-size: 12px;
+		font-weight: 600;
+		line-height: 1;
+		padding: 4px 8px;
+		border-radius: 999px;
+		white-space: nowrap;
+
+		&--active {
+			color: #007017;
+			background: #d8f2dc;
+		}
+
+		&--inactive {
+			color: #646970;
+			background: #ececec;
+		}
+	}
+
+	&__status-toggle.components-form-toggle {
+		margin: 0;
+		height: 18px;
+
+		.components-form-toggle__track {
+			width: 36px;
+			height: 18px;
+		}
+
+		.components-form-toggle__thumb {
+			width: 14px;
+			height: 14px;
+		}
+
+		&.is-checked .components-form-toggle__thumb {
+			transform: translateX(18px);
+		}
+	}
+
+	&__toolbar-close.components-button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 36px;
+		width: 36px;
+		height: 36px;
+		margin: 0;
+		padding: 0 !important;
+		border: 0;
+		border-radius: 0 5px 5px 0;
+		font-size: 22px;
+		line-height: 1;
+		color: #646970;
+
+		&:hover,
+		&:focus {
+			color: #1d2327;
+			background: #ececec;
+		}
+	}
+
+	&__tab-heading {
+		margin: 0 0 16px;
+		font-size: 15px;
+		font-weight: 600;
+		color: #1d2327;
+	}
+
+	&__footer {
+		flex-shrink: 0;
+		padding: 16px 20px;
+		background: #fff;
+		border-top: 1px solid #c3c4c7;
+	}
+
+	&__footer-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px;
+	}
+
+	&__save-feedback {
+		margin: 0;
+	}
+
+	&__save-feedback--success {
+		margin-left: auto;
+		color: #008a20;
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 1.4;
+	}
+
+	&__layout {
+		display: flex;
+		flex: 1;
+		min-height: 0;
+		overflow: hidden;
+	}
+
+	&__sidebar {
+		width: 200px;
+		flex-shrink: 0;
+		background: #fff;
+		border-right: 1px solid #dcdcde;
+		overflow-y: auto;
+	}
+
+	&__nav {
+		ul {
+			margin: 0;
+			padding: 12px 0;
+			list-style: none;
+		}
+	}
+
+	&__nav-rules {
+		margin-top: 4px;
+		padding-top: 8px;
+		border-top: 1px solid #dcdcde;
+
+		ul {
+			padding-top: 0;
+		}
+	}
+
+	&__nav-rules-heading {
+		margin: 0 0 4px;
+		padding: 8px 20px 4px;
+	}
+
+	&__nav-item {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		width: 100%;
+		margin: 0;
+		padding: 12px 20px;
+		border: 0;
+		border-left: 3px solid transparent;
+		background: transparent;
+		text-align: left;
+		font-size: 14px;
+		color: #3c434a;
+		cursor: pointer;
+
+		&:hover {
+			background: #f6f7f7;
+			color: #1d2327;
+		}
+
+		&.is-active {
+			border-left-color: #2271b1;
+			background: #f0f6fc;
+			color: #1d2327;
+			font-weight: 600;
+		}
+	}
+
+	&__nav-lock {
+		font-size: 11px;
+		opacity: 0.7;
+	}
+
+	&__main {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+	}
+
+	&__canvas {
+		flex: 1;
+		overflow: auto;
+		padding: 24px 32px;
+	}
+
+	&__editor {
+		margin: 0 auto;
+	}
+
+	&__lang-tabs {
+		margin-bottom: 16px;
+	}
+
+	&__shared-note {
+		margin: 0 0 16px;
+		padding: 10px 12px;
+		background: #f0f6fc;
+		border-left: 4px solid #2271b1;
+		color: #1d2327;
+		font-size: 13px;
+	}
+
+	&__editor-bar {
+		display: grid;
+		grid-template-columns: 1fr 140px;
+		gap: 16px;
+		margin-bottom: 20px;
+	}
+
+	&__settings-card {
+		background: #fff;
+		border: 1px solid #c3c4c7;
+		border-radius: 4px;
+		box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+		padding: 8px 16px 24px;
+	}
+
+	&__panel--rules {
+		padding: 16px 8px;
+	}
+
+	&__panel--elements {
+		padding: 8px 0 0;
+	}
+
+	&__loading {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 48px;
+		justify-content: center;
+	}
+}
+
+/* Delete confirmation */
+.wpext-dealpulse-delete-modal {
+	.components-modal__content {
+		padding-bottom: 20px;
+	}
+
+	.components-modal__header {
+		border-bottom: 1px solid #e0e0e0;
+	}
+
+	&__message {
+		margin: 8px 0 28px;
+		font-size: 14px;
+		line-height: 1.6;
+		color: #3c434a;
+
+		strong {
+			font-weight: 600;
+			color: #1d2327;
+		}
+	}
+
+	&__actions {
+		display: flex;
+		justify-content: flex-end;
+		align-items: center;
+		gap: 12px;
+	}
+
+	&__confirm.components-button.is-primary {
+		background: #e15b3f;
+		border-color: #e15b3f;
+		color: #fff;
+		min-width: 88px;
+		justify-content: center;
+
+		&:hover:not(:disabled) {
+			background: #c94e35;
+			border-color: #c94e35;
+			color: #fff;
+		}
+
+		&:focus:not(:disabled) {
+			box-shadow: 0 0 0 1px #fff, 0 0 0 3px #e15b3f;
+		}
+	}
+}
+
+
+
+
+/* Landing page — full-width resource card grid (no identity sidebar). */
+.at-landing {
+	.at-row > .at-col-md-8.at-col-lg-9:only-child {
+		flex: 0 0 100%;
+		max-width: 100%;
+	}
+
+	.at-card {
+		height: 100%;
+	}
+
+	.at-card-body {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.at-card-body .at-btn,
+	.at-card-body a {
+		margin-top: auto;
+	}
+
+	.at-card-body p.at-m {
+		min-height: 3.5em;
+		color: #646970;
+		font-size: 13px;
+		line-height: 1.5;
+	}
+
+	@media ( min-width: 992px ) {
+		.at-row > .at-col-md-8.at-col-lg-9:only-child > .at-row.at-m > .at-col-md-3 {
+			flex: 0 0 20%;
+			max-width: 20%;
+		}
+	}
+}
+
+/* Admin notices */
+.wpext-dealpulse-admin-notices {
+	margin-bottom: 20px;
+
+	&--inline {
+		margin-bottom: 16px;
+	}
+
+	&--sidebar {
+		margin-bottom: 0;
+	}
+}
+
+.wpext-dealpulse-fk-notice-card {
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+	margin-bottom: 12px;
+	position: relative;
+	overflow: hidden;
+
+	&__overlay {
+		position: absolute;
+		inset: 0;
+		background: rgba(255, 255, 255, 0.55);
+		z-index: 1;
+	}
+
+	&__inner {
+		display: flex;
+		align-items: flex-start;
+		gap: 14px;
+		padding: 16px 18px;
+		position: relative;
+		z-index: 2;
+	}
+
+	&__icon {
+		flex: 0 0 36px;
+		width: 36px;
+		height: 36px;
+		border-radius: 50%;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		background: #f0f0f1;
+		color: #50575e;
+
+		svg {
+			fill: currentColor;
+		}
+
+		&--alert {
+			background: rgba(225, 83, 52, 0.12);
+			color: var(--wpext-dealpulse-alert);
+		}
+
+		&--warning {
+			background: rgba(255, 185, 0, 0.18);
+			color: #996800;
+		}
+
+		&--upsell {
+			background: rgba(0, 115, 170, 0.12);
+			color: var(--wpext-dealpulse-primary);
+		}
+
+		&--info {
+			background: #f0f0f1;
+			color: #50575e;
+		}
+	}
+
+	&__body {
+		flex: 1;
+		min-width: 0;
+	}
+
+	&__title {
+		display: block;
+		font-size: 14px;
+		line-height: 1.4;
+		color: #1d2327;
+		margin-bottom: 6px;
+	}
+
+	&__message {
+		margin: 0 0 12px;
+		font-size: 13px;
+		line-height: 1.5;
+		color: #50575e;
+	}
+
+	&__image {
+		max-width: 100%;
+		height: auto;
+		margin-bottom: 12px;
+		border-radius: 4px;
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		align-items: center;
+	}
+
+	&__footer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px;
+		margin-top: 4px;
+		position: relative;
+		z-index: 2;
+	}
+
+	&__footer .wpext-dealpulse-fk-notice-card__actions {
+		flex: 1 1 auto;
+		margin: 0;
+	}
+
+	&__btn,
+	a.wpext-dealpulse-fk-notice-card__btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 7px 14px;
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 1.4;
+		border-radius: 3px;
+		text-decoration: none;
+		cursor: pointer;
+		border: 1px solid #c3c4c7;
+		background: #f6f7f7;
+		color: #1d2327;
+		font-family: inherit;
+		appearance: none;
+		box-sizing: border-box;
+
+		&:hover:not(:disabled) {
+			background: #f0f0f1;
+			color: #1d2327;
+		}
+
+		&.is-primary {
+			background: var(--wpext-dealpulse-primary);
+			border-color: var(--wpext-dealpulse-primary);
+			color: #fff;
+		}
+
+		&.is-primary:hover:not(:disabled) {
+			background: var(--wpext-dealpulse-primary-hover);
+			border-color: var(--wpext-dealpulse-primary-hover);
+			color: #fff;
+		}
+
+		&:disabled,
+		&.is-busy {
+			opacity: 0.65;
+			cursor: not-allowed;
+			pointer-events: none;
+		}
+	}
+
+	&__dismiss {
+		display: inline-flex;
+		align-items: center;
+		flex: 0 0 auto;
+		margin: 0;
+		padding: 7px 0;
+		border: none;
+		background: transparent;
+		font-size: 13px;
+		line-height: 1.4;
+		cursor: pointer;
+		white-space: nowrap;
+
+		&--delete {
+			color: #e15334;
+			font-weight: 600;
+			text-decoration: none;
+
+			&:hover:not(:disabled) {
+				color: var(--wpext-dealpulse-alert-hover);
+				text-decoration: underline;
+				text-underline-offset: 2px;
+			}
+
+			&:disabled {
+				opacity: 0.6;
+				cursor: not-allowed;
+			}
+		}
+	}
+
+	&.is-alert {
+		background: var(--wpext-dealpulse-alert-bg);
+		border-color: rgba(225, 83, 52, 0.35);
+
+		.wpext-dealpulse-fk-notice-card__icon {
+			background: rgba(225, 83, 52, 0.12);
+			color: var(--wpext-dealpulse-alert);
+		}
+
+		.wpext-dealpulse-fk-notice-card__btn.is-primary {
+			background: var(--wpext-dealpulse-alert);
+			border-color: var(--wpext-dealpulse-alert);
+
+			&:hover {
+				background: var(--wpext-dealpulse-alert-hover);
+				border-color: var(--wpext-dealpulse-alert-hover);
+			}
+		}
+	}
+
+	&.is-warning {
+		background: #fffbf0;
+		border-color: #f0d78c;
+
+		.wpext-dealpulse-fk-notice-card__icon {
+			background: rgba(255, 185, 0, 0.18);
+			color: #996800;
+		}
+
+		.wpext-dealpulse-fk-notice-card__btn.is-primary {
+			background: #ffb900;
+			border-color: #dba617;
+			color: #1d2327;
+		}
+	}
+
+	&.is-upsell {
+		background: #f0f6fc;
+		border-color: #c5d9ed;
+
+		.wpext-dealpulse-fk-notice-card__icon {
+			background: rgba(0, 115, 170, 0.12);
+			color: var(--wpext-dealpulse-primary);
+		}
+	}
+
+	&.is-info {
+		background: #fff;
+	}
+
+	&--compact .wpext-dealpulse-fk-notice-card__inner {
+		padding: 12px 14px;
+	}
+
+	&--hero {
+		.wpext-dealpulse-fk-notice-card__footer {
+			align-items: center;
+		}
+
+		.wpext-dealpulse-fk-notice-card__actions {
+			flex-wrap: wrap;
+		}
+
+		.wpext-dealpulse-fk-notice-card__dismiss--delete {
+			margin-left: auto;
+		}
+	}
+
+	&--in-sidebar {
+		.wpext-dealpulse-fk-notice-card__inner {
+			flex-direction: column;
+			align-items: stretch;
+		}
+
+		.wpext-dealpulse-fk-notice-card__icon {
+			margin-bottom: 4px;
+		}
+
+		.wpext-dealpulse-fk-notice-card__image {
+			max-height: 140px;
+			width: auto;
+			object-fit: contain;
+		}
+
+		.wpext-dealpulse-fk-notice-card__actions {
+			flex-direction: column;
+			align-items: stretch;
+
+			.wpext-dealpulse-fk-notice-card__btn {
+				width: 100%;
+				text-align: center;
+			}
+		}
+
+		.wpext-dealpulse-fk-notice-card__footer {
+			flex-direction: column;
+			align-items: stretch;
+		}
+
+		.wpext-dealpulse-fk-notice-card__dismiss--delete {
+			align-self: flex-start;
+			margin-left: 0;
+			margin-top: 4px;
+		}
+	}
+}
+
+.wpext-dealpulse-notices-panel {
+	padding: 8px 4px 16px;
+	min-width: 320px;
+	max-width: 420px;
+	position: relative;
+	z-index: 2;
+	pointer-events: auto;
+
+	.wpext-dealpulse-fk-notice-card__btn,
+	.wpext-dealpulse-fk-notice-card__dismiss {
+		pointer-events: auto;
+		cursor: pointer;
+	}
+
+	&__banner {
+		display: block;
+		width: 100%;
+		margin-bottom: 16px;
+		padding: 12px 14px;
+		border: none;
+		border-radius: 3px;
+		background: #46b450;
+		color: #fff;
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 1.45;
+		text-align: left;
+		cursor: pointer;
+
+		&:hover,
+		&.is-active {
+			background: #3ba248;
+		}
+	}
+
+	&__hidden {
+		margin-bottom: 16px;
+		padding: 12px;
+		background: #f6f7f7;
+		border-radius: 4px;
+	}
+
+	&__hidden-item {
+		display: block;
+		width: 100%;
+		margin-bottom: 6px;
+		padding: 8px 10px;
+		border: 1px solid #dcdcde;
+		border-radius: 3px;
+		background: #fff;
+		text-align: left;
+		font-size: 13px;
+		cursor: pointer;
+
+		&:hover {
+			border-color: var(--wpext-dealpulse-primary);
+		}
+	}
+
+	&__docs a {
+		font-size: 13px;
+	}
+
+	&__empty {
+		margin: 0;
+		padding: 8px 0;
+	}
+
+	&__list {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+}
+
+#wpext-dealpulse .at-main-header-tpl-1 {
+	> .at-flx.at-jfy-cont-btw > .at-flx.at-al-itm-ctr.at-gap {
+		--at-gap: 0;
+		gap: 0;
+		align-items: center;
+	}
+
+	.wpext-dealpulse-header-brand__logo {
+		flex-shrink: 0;
+		margin-right: 10px;
+
+		.at-img-logo {
+			--at-max-w: 40px;
+			display: block;
+		}
+	}
+
+	.wpext-dealpulse-header-title.at-main-header-tpl-1-ttl {
+		--at-fnt-sz: 20px;
+		--at-fnt-wt: 700;
+		--at-cl: #2b5ce6;
+		--at-m: 0;
+		display: inline-block;
+		margin: 0 !important;
+		padding: 0;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+		white-space: nowrap;
+		flex-shrink: 0;
+
+		& + .at-nav-primary {
+			margin-left: 28px;
+		}
+	}
+
+	.at-nav-primary {
+		--at-p: 0;
+		padding: 0;
+	}
+
+	.at-nav-ul {
+		--at-gap: 24px;
+		--at-p: 0;
+	}
+}
+
+.wpext-dealpulse-header--has-notices {
+	.at-main-header-tpl-1-btn-grp-gap > :last-child button {
+		position: relative;
+
+		&::after {
+			content: '';
+			position: absolute;
+			top: 4px;
+			right: 4px;
+			width: 8px;
+			height: 8px;
+			border-radius: 50%;
+			background: var(--wpext-dealpulse-alert);
+			border: 2px solid #fff;
+		}
+	}
+}
+
+.wpext-dealpulse-deal-blocked {
+	padding: 24px 0;
+
+	&__message {
+		margin-top: 20px;
+		padding: 20px;
+		background: #f6f7f7;
+		border: 1px solid #dcdcde;
+		border-radius: 4px;
+		text-align: center;
+
+		h2 {
+			margin: 0 0 8px;
+			font-size: 16px;
+		}
+	}
+}
+
+/* Tools page rows */
+.wpext-dealpulse-tools-page {
+	flex: 1;
+}
+
+.wpext-dealpulse-tools-fk {
+	&__title {
+		margin: 0 0 16px;
+		font-size: 23px;
+		font-weight: 400;
+		line-height: 1.3;
+		color: #1d2327;
+	}
+
+	&__tabs {
+		display: flex;
+		gap: 20px;
+		border-bottom: 1px solid #c3c4c7;
+		margin-bottom: 24px;
+	}
+
+	&__tab {
+		display: inline-block;
+		padding: 0 0 10px;
+		font-size: 14px;
+		color: #50575e;
+		border-bottom: 2px solid transparent;
+		margin-bottom: -1px;
+
+		&.is-active {
+			color: var(--wpext-dealpulse-primary);
+			border-bottom-color: var(--wpext-dealpulse-primary);
+			font-weight: 500;
+		}
+	}
+
+	&__loading {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: #646970;
+	}
+
+	&__rows {
+		display: flex;
+		flex-direction: column;
+	}
+
+	&__row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 18px 0;
+		border-bottom: 1px solid #f0f0f1;
+
+		&:last-child {
+			border-bottom: none;
+		}
+	}
+
+	&__row-copy {
+		flex: 1 1 280px;
+		min-width: 0;
+
+		strong {
+			display: block;
+			margin-bottom: 4px;
+			font-size: 14px;
+			color: #1d2327;
+		}
+
+		.description {
+			margin: 0;
+			font-size: 13px;
+			color: #646970;
+		}
+	}
+
+	&__row-action {
+		flex: 0 0 auto;
+
+		.components-button.is-secondary {
+			min-width: 96px;
+			justify-content: center;
+		}
+	}
+}
+
+/* Legacy notice styles kept for hero compatibility */
+.wpext-dealpulse-admin-notices {
+	margin-bottom: 24px;
+
+	&__hero {
+		position: relative;
+		overflow: hidden;
+
+		img {
+			max-width: 100%;
+			height: auto;
+			display: block;
+		}
+	}
+}
+
+.wpext-dealpulse-notice-hero-btns {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.wpext-dealpulse-notice-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 8px 16px;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.4;
+	border-radius: 3px;
+	text-decoration: none;
+	cursor: pointer;
+	border: 1px solid transparent;
+	box-sizing: border-box;
+
+	&.is-primary {
+		background: var(--wpext-dealpulse-primary, #0073aa);
+		border-color: var(--wpext-dealpulse-primary, #0073aa);
+		color: #fff;
+
+		&:hover {
+			background: var(--wpext-dealpulse-primary-hover, #006291);
+			border-color: var(--wpext-dealpulse-primary-hover, #006291);
+			color: #fff;
+		}
+	}
+
+	&.is-outline {
+		background: #fff;
+		border-color: var(--wpext-dealpulse-primary, #0073aa);
+		color: var(--wpext-dealpulse-primary, #0073aa);
+
+		&:hover {
+			background: #f0f6fc;
+			color: var(--wpext-dealpulse-primary-hover, #006291);
+		}
+	}
+
+	&.is-link {
+		background: transparent;
+		border-color: transparent;
+		color: var(--wpext-dealpulse-primary, #0073aa);
+		padding-left: 0;
+		padding-right: 0;
+
+		&:hover {
+			color: var(--wpext-dealpulse-primary-hover, #006291);
+			text-decoration: underline;
+		}
+	}
+}
+
+.wf_notification_wrap {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+
+	.inside {
+		padding: 20px 20px 24px;
+	}
+}
+
+.wf_notification_content_sec {
+	margin-bottom: 30px;
+	position: relative;
+
+	&:last-child {
+		margin-bottom: 0;
+	}
+}
+
+.wf_notification_html p {
+	font-size: 14px;
+	line-height: 1.5;
+	position: relative;
+	padding-left: 20px;
+	margin: 0 0 11px;
+	color: #1d2327;
+}
+
+.wf_notification_content_sec .wf_notification_html p:first-child::before {
+	width: 10px;
+	content: '';
+	height: 10px;
+	background: #dc3232;
+	position: absolute;
+	left: 0;
+	border-radius: 50%;
+	top: 6px;
+}
+
+.wf_notification_content_sec.wf_warning .wf_notification_html p:first-child::before {
+	background-color: #ffb900;
+}
+
+.wf_notification_content_sec.wf_success .wf_notification_html p:first-child::before {
+	background-color: #46b450;
+}
+
+.wf_notification_content_sec.wf_error .wf_notification_html p:first-child::before {
+	background-color: #dc3232;
+}
+
+.wf_notification_btn_wrap {
+	margin-bottom: 10px;
+}
+
+.wf_notification_btn_wrap .wf_notification_btn {
+	color: #555;
+	border-color: #ccc;
+	background: #f7f7f7;
+	box-shadow: 0 1px 0 #ccc;
+	display: block;
+	text-decoration: none;
+	font-size: 15px;
+	line-height: 20px;
+	padding: 10px 12px;
+	cursor: pointer;
+	margin: 0 0 11px;
+	border-width: 1px;
+	border-style: solid;
+	border-radius: 3px;
+	white-space: nowrap;
+	box-sizing: border-box;
+	text-align: center;
+
+	&:last-child {
+		margin-bottom: 0;
+	}
+
+	&:hover {
+		background: #fafafa;
+		border-color: #999;
+		color: #23282d;
+	}
+
+	&.is-primary {
+		background: var(--wpext-dealpulse-primary, #0073aa);
+		border-color: var(--wpext-dealpulse-primary, #0073aa);
+		color: #fff;
+		box-shadow: none;
+
+		&:hover {
+			background: var(--wpext-dealpulse-primary-hover, #006291);
+			border-color: var(--wpext-dealpulse-primary-hover, #006291);
+			color: #fff;
+		}
+	}
+}
+
+.wf_notice_dismiss_link_wrap {
+	text-align: center;
+	clear: both;
+
+	&--hero {
+		position: absolute;
+		top: 12px;
+		right: 12px;
+		z-index: 2;
+		text-align: right;
+		margin: 0;
+	}
+}
+
+.wpext-dealpulse-admin-notices .notice-dismiss,
+.wf_notification_wrap .notice-dismiss {
+	position: relative !important;
+	float: none !important;
+	top: auto !important;
+	right: auto !important;
+	padding: 0 0 0 20px !important;
+	margin: 0 !important;
+	font-size: 13px;
+	line-height: 20px;
+	text-decoration: none;
+	height: 20px;
+	display: inline-block;
+	border: none;
+	background: transparent;
+	cursor: pointer;
+	color: #787c82;
+	box-shadow: none;
+
+	&::before {
+		position: absolute;
+		top: 0;
+		left: 0;
+		font: normal 16px/20px dashicons;
+		content: '\f153';
+		color: #787c82;
+		width: 20px;
+		height: 20px;
+		speak: never;
+	}
+
+	&:hover,
+	&:hover::before {
+		color: #d63638;
+	}
+}
+
+.wf_overlay_active {
+	z-index: 1;
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	top: 0;
+	background: rgba(255, 255, 255, 0.37);
+	display: none;
+
+	&.wf_show {
+		display: block;
+	}
+}
+
+/* Notice type colors */
+.wf_notification_content_sec.wf_alert .wf_notification_html p:first-child::before {
+	background-color: #e67e22;
+}
+
+.wf_notification_content_sec.wf_upsell .wf_notification_html p:first-child::before {
+	background-color: #0073aa;
+}
+
+.wf_notification_content_sec.wf_info .wf_notification_html p:first-child::before {
+	background-color: #787c82;
+}
+
+.wf_notification_btn_wrap .wf_notification_btn.is-alert {
+	background: #e67e22;
+	border-color: #cf6d17;
+	color: #fff;
+	box-shadow: none;
+
+	&:hover {
+		background: #cf6d17;
+		border-color: #b85c0f;
+		color: #fff;
+	}
+}
+
+.wf_notification_btn_wrap .wf_notification_btn.is-warning {
+	background: #ffb900;
+	border-color: #dba617;
+	color: #1d2327;
+	box-shadow: none;
+
+	&:hover {
+		background: #f0a800;
+		border-color: #c99200;
+		color: #1d2327;
+	}
+}
+
+.wf_notification_btn_wrap .wf_notification_btn.is-secondary {
+	background: #f6f7f7;
+	border-color: #c3c4c7;
+	color: #1d2327;
+}
+
+.wf_notification_btn_wrap .wf_notification_btn.is-busy {
+	opacity: 0.65;
+	pointer-events: none;
+}
+
+/* Tools admin page */
+.wpext-dealpulse-tools {
+	max-width: 960px;
+
+	&__head {
+		margin-bottom: 20px;
+
+		h2 {
+			margin: 0 0 8px;
+		}
+	}
+
+	&__loading {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: #646970;
+	}
+
+	&__list {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	&__row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 16px 20px;
+		background: #fff;
+		border: 1px solid #c3c4c7;
+		border-radius: 4px;
+		box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+	}
+
+	&__row-main {
+		flex: 1 1 280px;
+		min-width: 0;
+
+		strong {
+			display: block;
+			margin-bottom: 4px;
+			font-size: 14px;
+		}
+
+		.description {
+			margin: 0;
+		}
+	}
+
+	&__row-side {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px;
+		flex: 0 1 auto;
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	&__status {
+		display: inline-flex;
+		align-items: center;
+		padding: 4px 10px;
+		border-radius: 3px;
+		font-size: 12px;
+		font-weight: 600;
+		line-height: 1.4;
+		text-transform: uppercase;
+		letter-spacing: 0.02em;
+
+		&.is-ok {
+			background: #edfaef;
+			color: #1e7e34;
+		}
+
+		&.is-warning {
+			background: #fff8e5;
+			color: #996800;
+		}
+
+		&.is-error {
+			background: #fcf0f1;
+			color: #b32d2e;
+		}
+
+		&.is-info {
+			background: #f0f0f1;
+			color: #50575e;
+		}
+	}
+}
+
+.wpext-dealpulse-position-slider,
+.wpext-dealpulse-range-slider {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	max-width: 420px;
+}
+
+.wpext-dealpulse-position-slider__track {
+	position: relative;
+	flex: 1;
+	height: 36px;
+	border-radius: 4px;
+	background: #f0f0f1;
+	border: 1px solid #c3c4c7;
+	cursor: pointer;
+	touch-action: none;
+}
+
+.wpext-dealpulse-position-slider__preview-bar {
+	position: absolute;
+	top: 50%;
+	height: 12px;
+	transform: translate( -50%, -50% );
+	border-radius: 999px;
+	background: #e5e5e5;
+	overflow: hidden;
+	pointer-events: none;
+	box-shadow: 0 0 0 1px rgba( 0, 0, 0, 0.08 );
+}
+
+.wpext-dealpulse-position-slider__preview-fill {
+	display: block;
+	width: 65%;
+	height: 100%;
+	background: #2271b1;
+	border-radius: 999px;
+}
+
+.wpext-dealpulse-position-slider__value,
+.wpext-dealpulse-range-slider__value {
+	min-width: 3rem;
+	font-variant-numeric: tabular-nums;
+	color: #50575e;
+}
+
+.wpext-dealpulse-range-slider input[type='range'] {
+	flex: 1;
+}
+
+/* Dynamic Tags — inline field trigger + modal. */
+.wpext-dealpulse-dynamic-tags-field__wrap {
+	display: flex;
+	align-items: stretch;
+	gap: 0;
+	max-width: 100%;
+}
+
+.wpext-dealpulse-dynamic-tags-field__input {
+	flex: 1;
+	min-width: 0;
+	min-height: 36px;
+	padding: 6px 10px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px 0 0 4px;
+	background: #fff;
+	color: #1d2327;
+	font-size: 14px;
+	line-height: 1.4;
+	box-sizing: border-box;
+	resize: vertical;
+
+	&:focus {
+		border-color: #2271b1;
+		box-shadow: 0 0 0 1px #2271b1;
+		outline: 2px solid transparent;
+	}
+}
+
+textarea.wpext-dealpulse-dynamic-tags-field__input {
+	min-height: 72px;
+}
+
+.wpext-dealpulse-dynamic-tags-field__trigger.components-button {
+	flex-shrink: 0;
+	align-self: stretch;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	min-height: 36px;
+	padding: 0 10px;
+	border-radius: 0 4px 4px 0;
+	border: 1px solid #8c8f94;
+	border-left: none;
+	background: #f6f7f7;
+	color: #2271b1;
+	box-shadow: none;
+	font-size: 13px;
+	font-weight: 500;
+
+	&:hover,
+	&:focus {
+		background: #eef3f8;
+		color: #135e96;
+		border-color: #8c8f94;
+		box-shadow: none;
+	}
+}
+
+.wpext-dealpulse-dynamic-tags-modal {
+	.components-modal__content {
+		padding-top: 8px;
+	}
+}
+
+.wpext-dealpulse-dynamic-tags-modal__toolbar {
+	margin-bottom: 12px;
+
+	.components-search-control {
+		max-width: 280px;
+		margin-left: auto;
+	}
+}
+
+.wpext-dealpulse-dynamic-tags-modal__body {
+	display: grid;
+	grid-template-columns: 200px minmax(0, 1fr);
+	gap: 0;
+	min-height: 320px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.wpext-dealpulse-dynamic-tags-modal__sidebar {
+	display: flex;
+	flex-direction: column;
+	background: #f6f4fa;
+	border-right: 1px solid #dcdcde;
+	padding: 8px 0;
+	overflow: auto;
+}
+
+.wpext-dealpulse-dynamic-tags-modal__nav-item {
+	display: block;
+	width: 100%;
+	text-align: left;
+	padding: 10px 16px;
+	border: none;
+	background: transparent;
+	color: #1d2327;
+	font-size: 13px;
+	cursor: pointer;
+	border-left: 3px solid transparent;
+
+	&:hover {
+		background: rgba(255, 255, 255, 0.6);
+	}
+
+	&.is-active {
+		background: #fff;
+		border-left-color: #2271b1;
+		font-weight: 600;
+	}
+}
+
+.wpext-dealpulse-dynamic-tags-modal__content {
+	overflow: auto;
+	background: #fff;
+}
+
+.wpext-dealpulse-dynamic-tags-modal__table {
+	width: 100%;
+	border-collapse: collapse;
+
+	th,
+	td {
+		padding: 10px 14px;
+		border-bottom: 1px solid #f0f0f1;
+		vertical-align: middle;
+		text-align: left;
+	}
+
+	th {
+		font-size: 12px;
+		font-weight: 600;
+		color: #646970;
+		background: #fafafa;
+	}
+}
+
+.wpext-dealpulse-dynamic-tags-modal__row-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0;
+	border: none;
+	background: none;
+	color: #1d2327;
+	cursor: pointer;
+	font-size: 13px;
+	text-align: left;
+
+	&:hover {
+		color: #2271b1;
+	}
+}
+
+.wpext-dealpulse-dynamic-tags-modal__token code {
+	background: #f0f6fc;
+	padding: 2px 8px;
+	border-radius: 3px;
+	font-size: 12px;
+	color: #2271b1;
+}
+
+.wpext-dealpulse-dynamic-tags-modal__copy-col {
+	width: 48px;
+	text-align: center;
+}
+
+.wpext-dealpulse-dynamic-tags-modal__footer {
+	margin: 12px 0 0;
+}
+
+@import '../shared/countdown-timer.scss';
+@import '../shared/counter-bar.scss';
+
+.wpext-dealpulse-timer-preview,
+.wpext-dealpulse-bar-preview {
+	padding: 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+	max-width: 520px;
+}
+
+.wpext-dealpulse-timer-preview .wpext-dealpulse-timer-wrap,
+.wpext-dealpulse-bar-preview .wpext-dealpulse-bar {
+	margin: 0;
+}
+
+/* Language Select — multi-select chips for browser language rule */
+.wpext-dealpulse-language-select {
+	&__selected {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin: 0 0 8px;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 2px;
+		padding: 3px 6px 3px 10px;
+		background: #f0f0f1;
+		border: 1px solid #dcdcde;
+		border-radius: 4px;
+		font-size: 13px;
+		line-height: 1.4;
+
+		.components-button {
+			width: 20px;
+			height: 20px;
+			padding: 0;
+			min-width: 20px;
+		}
+	}
+
+	&__add {
+		width: 100%;
+		min-height: 36px;
+		padding: 0 8px;
+		border: 1px solid #949494;
+		border-radius: 2px;
+		font-size: 14px;
+		line-height: 2;
+		color: #3c434a;
+		background: #fff;
+		cursor: pointer;
+
+		&:focus {
+			border-color: #2271b1;
+			box-shadow: 0 0 0 1px #2271b1;
+			outline: 2px solid transparent;
+		}
+	}
+}

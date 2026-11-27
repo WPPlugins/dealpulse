@@ -1,0 +1,2545 @@
+# Copyright (C) 2026 wpextender
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: DealPulse 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dealpulse\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-26T11:00:32+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: dealpulse\n"
+
+#. Plugin Name of the plugin
+#: dealpulse.php
+#: includes/functions.php:125
+#: includes/functions.php:132
+#: includes/functions.php:133
+#: src/admin/components/organisms/admin-header.js:44
+msgid "DealPulse"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: dealpulse.php
+msgid "https://wpextender.dev/product/dealpulse/"
+msgstr ""
+
+#. Description of the plugin
+#: dealpulse.php
+msgid "Run rule-based WooCommerce promo deals with countdown urgency and dynamic discounts."
+msgstr ""
+
+#. Author of the plugin
+#: dealpulse.php
+msgid "wpextender"
+msgstr ""
+
+#. Author URI of the plugin
+#: dealpulse.php
+msgid "https://wpextender.dev/"
+msgstr ""
+
+#: admin/class-admin.php:96
+#: src/admin/components/organisms/admin-header.js:22
+msgid "Getting started"
+msgstr ""
+
+#: admin/class-admin.php:104
+#: admin/class-admin.php:105
+#: src/admin/components/deals/deal-list-table.js:301
+#: src/admin/components/organisms/admin-header.js:27
+msgid "Deals"
+msgstr ""
+
+#: admin/class-admin.php:121
+#: admin/class-admin.php:122
+#: admin/class-admin.php:436
+#: src/admin/components/organisms/admin-header.js:31
+#: src/admin/pages/settings/routes.js:81
+msgid "Settings"
+msgstr ""
+
+#: admin/class-admin.php:130
+#: admin/class-admin.php:131
+#: src/admin/components/organisms/admin-header.js:35
+#: src/admin/pages/tools/index.js:107
+#: src/admin/pages/tools/index.js:115
+#: src/admin/pages/tools/index.js:122
+#: src/admin/pages/tools/index.js:161
+msgid "Tools"
+msgstr ""
+
+#: includes/admin/class-admin-notices-registry.php:35
+msgid "Congratulations! You’ve Successfully Installed DealPulse! "
+msgstr ""
+
+#. translators: %s: plugin name
+#: includes/admin/class-admin-notices-registry.php:49
+msgid ""
+"DealPulse is ready to help you create high-converting WooCommerce sales campaigns. Boost sales and drive customer engagement with powerful features, including countdown timers, inventory counters, dynamic discounts, and flexible campaign scheduling.\n"
+"\n"
+"If you have any questions or need assistance, please don’t hesitate to contact our support team. We’re here to help you get the most out of DealPulse!"
+msgstr ""
+
+#: includes/admin/class-admin-notices-registry.php:59
+#: includes/functions.php:169
+#: src/admin/components/admin-notices-panel.js:67
+#: src/admin/components/molecules/docs-title.js:15
+msgid "Documentation"
+msgstr ""
+
+#: includes/admin/class-admin-notices-registry.php:64
+#: includes/functions.php:175
+msgid "Get support"
+msgstr ""
+
+#: includes/api/class-api-settings-ui.php:212
+msgid "Missing tab parameter."
+msgstr ""
+
+#: includes/api/class-api-settings-ui.php:220
+msgid "Values must be an object."
+msgstr ""
+
+#: includes/api/class-api-settings-ui.php:231
+msgid "Settings saved."
+msgstr ""
+
+#: includes/api/class-api.php:123
+#: includes/api/class-api.php:135
+msgid "Cheatin&#8217; huh?"
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-base.php:116
+msgid "An unexpected error occurred."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-base.php:157
+msgid "Request could not be processed."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-base.php:303
+msgid "This deal cannot be saved right now."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-delete-deal.php:82
+msgid "Deal deleted successfully."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-get-active-deals.php:99
+msgid "Active deals loaded."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-get-admin-notices.php:57
+msgid "Notices loaded successfully."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-get-deal-dashboard.php:59
+msgid "Deal dashboard loaded successfully."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-get-deal-languages.php:52
+msgid "Languages loaded."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-get-deal-rule-types.php:55
+msgid "Rule types loaded successfully."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-get-deal-tabs.php:61
+msgid "Deal tabs loaded successfully."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-get-deal.php:69
+#: includes/deals/class-deal-repository.php:282
+#: includes/deals/class-deal-repository.php:561
+msgid "Deal not found."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-get-deal.php:76
+msgid "Deal loaded successfully."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-get-deals.php:64
+msgid "Deals loaded successfully."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-get-rules.php:55
+msgid "Example rule"
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-get-rules.php:59
+msgid "Example rule two"
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-get-rules.php:63
+msgid "Example rule three"
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-get-rules.php:76
+msgid "Invalid rules data after filter; expected an array."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-get-rules.php:85
+msgid "Rules loaded successfully."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-get-tools.php:58
+msgid "Tools loaded successfully."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-post-deal.php:77
+msgid "Deal created successfully."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-post-notice-action.php:67
+msgid "Missing notice action parameters."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-post-notice-action.php:85
+msgid "Notice action completed."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-post-tools-run.php:64
+msgid "Missing tools action."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-post-tools-run.php:82
+msgid "Action completed successfully."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-put-deal.php:92
+msgid "Deal saved successfully."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-search-products.php:104
+msgid "Products loaded successfully."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-search-terms.php:86
+msgid "Invalid taxonomy."
+msgstr ""
+
+#: includes/api/class-wpext-dealpulse-api-search-terms.php:124
+msgid "Terms loaded successfully."
+msgstr ""
+
+#: includes/class-security.php:49
+msgid "You must be logged in to access this endpoint."
+msgstr ""
+
+#: includes/class-security.php:57
+msgid "Sorry, you are not allowed to access this endpoint."
+msgstr ""
+
+#. translators: 1: sold units, 2: goal units
+#: includes/components/class-bar-component.php:126
+#, php-format
+msgid "%1$d / %2$d sold"
+msgstr ""
+
+#: includes/components/class-component-registry.php:158
+#: src/admin/components/deals/counter-timer-preview.js:165
+msgid "Prices go up when the timer hits zero."
+msgstr ""
+
+#: includes/components/class-component-registry.php:179
+#: includes/components/class-timer-component.php:68
+#: includes/components/class-timer-component.php:422
+msgid "Days"
+msgstr ""
+
+#: includes/components/class-component-registry.php:180
+#: includes/components/class-timer-component.php:75
+#: includes/components/class-timer-component.php:423
+#: src/admin/components/deals/start-schedule-control.js:171
+msgid "Hours"
+msgstr ""
+
+#: includes/components/class-component-registry.php:181
+#: includes/components/class-timer-component.php:81
+#: includes/components/class-timer-component.php:424
+#: src/admin/components/deals/start-schedule-control.js:188
+msgid "Minutes"
+msgstr ""
+
+#: includes/components/class-component-registry.php:182
+#: includes/components/class-timer-component.php:86
+#: includes/components/class-timer-component.php:425
+msgid "Seconds"
+msgstr ""
+
+#: includes/components/class-timer-component.php:361
+msgid "less than 1 min ago"
+msgstr ""
+
+#. translators: %d: number of minutes
+#: includes/components/class-timer-component.php:366
+#, php-format
+msgid "%d min ago"
+msgid_plural "%d mins ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of hours
+#: includes/components/class-timer-component.php:371
+#, php-format
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of days
+#: includes/components/class-timer-component.php:376
+#, php-format
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/deals/class-deal-dashboard-service.php:83
+msgid "Active deals"
+msgstr ""
+
+#: includes/deals/class-deal-dashboard-service.php:89
+msgid "Running now"
+msgstr ""
+
+#: includes/deals/class-deal-dashboard-service.php:95
+msgid "Deal orders"
+msgstr ""
+
+#: includes/deals/class-deal-dashboard-service.php:101
+#: src/admin/utils/deal-runtime-label.js:154
+#: src/admin/utils/deal-runtime-label.js:265
+msgid "Scheduled"
+msgstr ""
+
+#: includes/deals/class-deal-dashboard-service.php:107
+#: src/admin/utils/deal-runtime-label.js:156
+#: src/admin/utils/deal-runtime-label.js:266
+msgid "Finished"
+msgstr ""
+
+#: includes/deals/class-deal-list-registry.php:57
+#: src/admin/components/deals/deal-list-table.js:282
+#: src/admin/components/deals/delete-deal-modal.js:69
+msgid "Delete"
+msgstr ""
+
+#: includes/deals/class-deal-list-registry.php:93
+msgid "All Categories"
+msgstr ""
+
+#: includes/deals/class-deal-list-registry.php:114
+#: includes/deals/rules/abstract-class-rule-type.php:103
+#: src/admin/components/deals/search-select.js:9
+#: src/admin/components/deals/taxonomy-select.js:45
+msgid "Search…"
+msgstr ""
+
+#: includes/deals/class-deal-repository.php:204
+#: src/admin/components/deals/deal-fullscreen-shell.js:34
+#: src/admin/components/deals/deal-fullscreen-shell.js:41
+msgid "Untitled deal"
+msgstr ""
+
+#: includes/deals/class-deal-repository.php:207
+#: includes/deals/rules/class-rule-type-always.php:28
+#: src/admin/components/deals/rule-tags.js:13
+msgid "Always"
+msgstr ""
+
+#: includes/deals/class-deal-repository.php:241
+#: src/admin/pages/deals/list.js:75
+msgid "Could not create deal."
+msgstr ""
+
+#: includes/deals/class-deal-repository.php:320
+msgid "Could not update deal."
+msgstr ""
+
+#. translators: 1: field label, 2: tab id
+#: includes/deals/class-deal-repository.php:368
+#, php-format
+msgid "\"%1$s\" is required in %2$s tab."
+msgstr ""
+
+#: includes/deals/class-deal-repository.php:380
+msgid "Please fill in all required fields."
+msgstr ""
+
+#: includes/deals/class-deal-repository.php:429
+msgid "End date & time must be after the start date & time."
+msgstr ""
+
+#: includes/deals/class-deal-repository.php:433
+msgid "Update the end date so it is later than the start date."
+msgstr ""
+
+#: includes/deals/class-deal-repository.php:567
+#: src/admin/pages/deals/list.js:115
+msgid "Could not delete deal."
+msgstr ""
+
+#: includes/deals/class-deal-tab-registry.php:39
+msgid "Schedule"
+msgstr ""
+
+#: includes/deals/class-deal-tab-registry.php:40
+msgid "When the deal runs."
+msgstr ""
+
+#: includes/deals/class-deal-tab-registry.php:48
+#: includes/deals/fields/sections-discount.php:24
+msgid "Discount"
+msgstr ""
+
+#: includes/deals/class-deal-tab-registry.php:49
+msgid "Product discounts."
+msgstr ""
+
+#: includes/deals/class-deal-tab-registry.php:56
+#: includes/deals/fields/sections-inventory.php:25
+#: src/admin/utils/deal-elements.js:35
+msgid "Inventory"
+msgstr ""
+
+#: includes/deals/class-deal-tab-registry.php:57
+msgid "Stock goals."
+msgstr ""
+
+#: includes/deals/class-deal-tab-registry.php:64
+#: src/admin/components/deals/deal-list-table.js:461
+msgid "Elements"
+msgstr ""
+
+#: includes/deals/class-deal-tab-registry.php:65
+msgid "Timer, bar, badges."
+msgstr ""
+
+#: includes/deals/class-deal-tab-registry.php:72
+#: src/admin/pages/rules/index.js:63
+msgid "Rules"
+msgstr ""
+
+#: includes/deals/class-deal-tab-registry.php:73
+msgid "Conditional display rules."
+msgstr ""
+
+#: includes/deals/class-schedule-type-registry.php:41
+#: includes/deals/class-schedule-type-registry.php:47
+msgid "One Time"
+msgstr ""
+
+#: includes/deals/class-schedule-type-registry.php:42
+msgid "Fixed start and end date."
+msgstr ""
+
+#: includes/deals/class-schedule-type-registry.php:48
+msgid "Run once between specific dates."
+msgstr ""
+
+#: includes/deals/class-schedule-type-registry.php:180
+msgid "Deal Schedule"
+msgstr ""
+
+#: includes/deals/class-schedule-type-registry.php:181
+msgid "Control when this deal runs."
+msgstr ""
+
+#: includes/deals/class-schedule-type-registry.php:186
+msgid "Type"
+msgstr ""
+
+#: includes/deals/fields/class-deal-fields-helper.php:372
+msgid "Percentage % on Regular Price"
+msgstr ""
+
+#: includes/deals/fields/class-deal-fields-helper.php:376
+msgid "Percentage % on Sale Price"
+msgstr ""
+
+#. translators: %s: currency symbol
+#: includes/deals/fields/class-deal-fields-helper.php:382
+#, php-format
+msgid "Fixed Amount %s on Regular Price"
+msgstr ""
+
+#. translators: %s: currency symbol
+#: includes/deals/fields/class-deal-fields-helper.php:390
+#, php-format
+msgid "Fixed Amount %s on Sale Price"
+msgstr ""
+
+#. translators: %s: currency symbol
+#: includes/deals/fields/class-deal-fields-helper.php:398
+#, php-format
+msgid "Flat Amount %s"
+msgstr ""
+
+#: includes/deals/fields/class-deal-fields-helper.php:414
+msgid "Default"
+msgstr ""
+
+#: includes/deals/fields/class-deal-fields-helper.php:415
+msgid "Use unit width, height, radius, and colors from the settings below."
+msgstr ""
+
+#: includes/deals/fields/class-deal-fields-helper.php:419
+msgid "Fill"
+msgstr ""
+
+#: includes/deals/fields/class-deal-fields-helper.php:420
+msgid "Solid units filled with the accent color and auto-contrast text."
+msgstr ""
+
+#: includes/deals/fields/class-deal-fields-helper.php:424
+msgid "Outline"
+msgstr ""
+
+#: includes/deals/fields/class-deal-fields-helper.php:425
+msgid "Transparent units with an accent-colored border."
+msgstr ""
+
+#: includes/deals/fields/class-deal-fields-helper.php:429
+msgid "Vertical"
+msgstr ""
+
+#: includes/deals/fields/class-deal-fields-helper.php:430
+msgid "Stack units in a column with labels on the right."
+msgstr ""
+
+#: includes/deals/fields/class-deal-fields-helper.php:434
+msgid "Circle"
+msgstr ""
+
+#: includes/deals/fields/class-deal-fields-helper.php:435
+msgid "Circular units with a progress ring on each time unit."
+msgstr ""
+
+#: includes/deals/fields/schedule/one-time-fields.php:22
+msgid "Need Help with setting Deal Schedule"
+msgstr ""
+
+#: includes/deals/fields/schedule/one-time-fields.php:28
+msgid "Start Time"
+msgstr ""
+
+#: includes/deals/fields/schedule/one-time-fields.php:33
+msgid "Specific date & time"
+msgstr ""
+
+#: includes/deals/fields/schedule/one-time-fields.php:37
+msgid "Start after delay"
+msgstr ""
+
+#: includes/deals/fields/schedule/one-time-fields.php:44
+msgid "Delay"
+msgstr ""
+
+#: includes/deals/fields/schedule/one-time-fields.php:93
+msgid "Start Date & Time"
+msgstr ""
+
+#: includes/deals/fields/schedule/one-time-fields.php:130
+msgid "End Date & Time"
+msgstr ""
+
+#: includes/deals/fields/sections-discount.php:29
+#: includes/deals/fields/sections-inventory.php:29
+#: src/admin/components/deals/schema-fields-panel.js:165
+msgid "Enable"
+msgstr ""
+
+#: includes/deals/fields/sections-discount.php:30
+msgid "Enable this to apply a discount during the deal."
+msgstr ""
+
+#: includes/deals/fields/sections-discount.php:34
+msgid "Need Help with setting Discount"
+msgstr ""
+
+#: includes/deals/fields/sections-discount.php:40
+msgid "Discount type"
+msgstr ""
+
+#: includes/deals/fields/sections-discount.php:48
+msgid "Amount"
+msgstr ""
+
+#: includes/deals/fields/sections-discount.php:49
+msgid "Percent off, amount off, or the exact sale price — based on discount type."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:27
+msgid "Single Product Countdown Timer"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:31
+#: includes/deals/fields/sections-elements.php:325
+#: includes/deals/fields/sections-elements.php:628
+msgid "Visibility"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:34
+msgid "Enable this to show Countdown Timer."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:38
+msgid "Need Help with setting up Countdown Timer?"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:44
+#: includes/deals/fields/sections-elements.php:338
+msgid "Hide on mobile"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:51
+#: includes/deals/fields/sections-elements.php:345
+msgid "Hide on tablet"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:58
+#: includes/deals/fields/sections-elements.php:352
+msgid "Hide on desktop"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:65
+#: includes/deals/fields/sections-elements.php:378
+#: includes/deals/fields/sections-elements.php:641
+msgid "Position"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:66
+msgid "Select Position for Single Product Page."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:71
+#: includes/deals/fields/sections-elements.php:396
+#: includes/deals/fields/sections-elements.php:659
+msgid "Below the Price"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:75
+#: includes/deals/fields/sections-elements.php:400
+#: includes/deals/fields/sections-elements.php:663
+msgid "Above the Price"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:79
+#: includes/deals/fields/sections-elements.php:388
+#: includes/deals/fields/sections-elements.php:651
+msgid "Below the Title"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:87
+msgid "Timer style"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:88
+msgid "Pick a layout or unit style. Width, height, radius, and colors are controlled below."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:96
+#: includes/deals/fields/sections-elements.php:464
+#: src/admin/components/deals/counter-bar-preview.js:171
+#: src/admin/components/deals/counter-timer-preview.js:240
+msgid "Preview"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:97
+#: src/admin/components/deals/counter-timer-preview.js:241
+msgid "Live preview of countdown timer skin, colors, and sizes."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:104
+msgid "Unit background"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:105
+msgid "Background color for each countdown unit on Default, Vertical, Circle, and Flip styles."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:112
+msgid "Accent color"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:113
+msgid "Fill color for Fill style units, border color for Outline style, and fallback text color."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:120
+msgid "Number color"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:121
+msgid "Color for countdown digits. Leave empty to auto-pick a readable color."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:128
+msgid "Unit label color"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:129
+msgid "Color for Day, Hours, Minutes, Seconds labels. Leave empty to match the number color."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:136
+msgid "Unit width (px)"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:137
+msgid "Width of each countdown box."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:146
+msgid "Unit height (px)"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:147
+msgid "Height of each countdown box."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:156
+msgid "Unit padding (px)"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:157
+msgid "Inner padding inside each countdown box."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:166
+msgid "Unit border radius (px)"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:167
+msgid "Corner roundness for each box. Use 0 for square corners or 99+ for pill shapes."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:176
+msgid "Gap between units (px)"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:177
+msgid "Space between Day, Hours, Minutes, and Seconds boxes."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:186
+msgid "Timer Font Size (px)"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:187
+msgid "Font size for the countdown numbers."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:194
+msgid "Label Font Size (px)"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:195
+msgid "Font size for unit labels (days, hours, etc.)."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:202
+msgid "Timer Labels — days"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:203
+msgid "Custom label shown under the days value."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:210
+msgid "hrs"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:211
+msgid "Custom label shown under the hours value."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:218
+msgid "mins"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:219
+msgid "Custom label shown under the minutes value."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:226
+msgid "secs"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:227
+msgid "Custom label shown under the seconds value."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:233
+msgid "Pulse seconds"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:236
+msgid "Animate the seconds digit with a subtle pulse each tick."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:243
+msgid "Show timer for upcoming campaign"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:244
+msgid "When checked, a scheduled campaign shows a countdown to its start time before it goes live. When unchecked, the timer only appears while the campaign is running."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:250
+msgid "Upcoming text"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:253
+msgid "Text shown with the countdown while the campaign is upcoming. Use Dynamic Tags for countdown, dates, inventory, and personalization."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:264
+#: includes/deals/fields/sections-elements.php:534
+msgid "Display"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:267
+msgid "Use Dynamic Tags for countdown, dates, inventory, and personalization."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:276
+#: includes/deals/fields/sections-elements.php:546
+msgid "Border Style"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:277
+msgid "Optional border around the countdown timer wrapper."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:282
+#: includes/deals/fields/sections-elements.php:412
+#: includes/deals/fields/sections-elements.php:552
+msgid "None"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:286
+#: includes/deals/fields/sections-elements.php:556
+msgid "Solid"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:294
+#: includes/deals/fields/sections-elements.php:564
+msgid "Border Width (px)"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:295
+msgid "Border thickness when a border style is selected."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:302
+#: includes/deals/fields/sections-elements.php:574
+msgid "Border Color"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:303
+msgid "Color of the timer wrapper border."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:310
+msgid "Reduce Countdown Timer Size on Mobile (%)"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:311
+msgid "Scales timer font size, unit width, and unit height equally on small screens (50–100%)."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:321
+msgid "Single Product Counter Bar"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:328
+msgid "Enable this to show Counter Bar. Inventory Goal should be enabled to display the Counter Bar."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:332
+msgid "Need Help with setting up Counter Bar"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:358
+msgid "Headline"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:368
+msgid "Headline font size (px)"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:369
+msgid "Font size for the headline above the counter bar."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:379
+msgid "Select Positions for Single Product Page."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:384
+#: includes/deals/fields/sections-elements.php:647
+msgid "Above the Title"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:392
+#: includes/deals/fields/sections-elements.php:655
+msgid "Below the Review Rating"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:404
+#: includes/deals/fields/sections-elements.php:667
+msgid "Below Short Description"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:408
+#: includes/deals/fields/sections-elements.php:671
+msgid "Below Add to Cart Button"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:420
+msgid "Edges"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:421
+msgid "Corner style for the counter bar track and fill."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:426
+msgid "Rounded"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:430
+msgid "Smooth"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:434
+msgid "Sharp"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:442
+msgid "Counter Bar Skins"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:443
+msgid "Solid fill, striped, or animated diagonal stripes for the progress fill."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:448
+msgid "Solid Fill"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:452
+msgid "Striped"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:456
+msgid "Animated Stripes"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:465
+#: src/admin/components/deals/counter-bar-preview.js:172
+msgid "Live preview of counter bar edges, skin, width, and colors."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:472
+msgid "Bar width (%)"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:473
+msgid "How wide the counter bar is within its container."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:482
+msgid "Bar horizontal position"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:483
+msgid "Click and drag the bar left or right to set its position (1–100%)."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:493
+msgid "Direction"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:494
+msgid "Right to Left indicates decrease in stocks."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:499
+msgid "Left to Right"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:503
+msgid "Right to Left"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:511
+msgid "Background/Border"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:512
+msgid "Track background and optional border color for the counter bar."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:519
+#: src/admin/components/deals/deal-fullscreen-shell.js:89
+#: src/admin/components/deals/deal-list-table.js:117
+#: src/admin/utils/deal-runtime-label.js:157
+#: src/admin/utils/deal-runtime-label.js:267
+msgid "Active"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:520
+msgid "Fill color for sold progress (and stripe color for striped skins)."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:527
+msgid "Height (px)"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:528
+msgid "Height of the counter bar in pixels."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:537
+msgid "Use Dynamic Tags for counter bar, remaining stock, and deal dates."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:547
+msgid "Optional box border around the label and progress bar."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:565
+msgid "Box border thickness when a border style is selected."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:575
+msgid "Color of the counter bar border."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:582
+msgid "Delay before show (seconds)"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:583
+msgid "Enable this to delay showing Counter Bar."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:591
+msgid "Delay after N items sold"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:592
+msgid "Show the bar only after this many units have sold."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:607
+msgid "Delay when remaining units reach"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:608
+msgid "Show the bar when remaining stock drops to this number or below."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:624
+msgid "Product page extras"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:631
+msgid "Enable this to show optional product page content."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:635
+msgid "Need Help with setting"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:642
+msgid "Select position for single product page."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:678
+msgid "Product description"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:681
+msgid "Optional text shown near the deal elements."
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:689
+msgid "Button label"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:690
+msgid "Shop now"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:699
+msgid "Button link"
+msgstr ""
+
+#: includes/deals/fields/sections-elements.php:700
+msgid "URL opened when the optional product page button is clicked."
+msgstr ""
+
+#: includes/deals/fields/sections-inventory.php:32
+msgid "Enable this to define units of item to be sold during deal."
+msgstr ""
+
+#: includes/deals/fields/sections-inventory.php:36
+msgid "Need Help with setting up Inventory?"
+msgstr ""
+
+#: includes/deals/fields/sections-inventory.php:42
+msgid "Quantity to be Sold"
+msgstr ""
+
+#: includes/deals/fields/sections-inventory.php:47
+msgid "Custom Stock Quantity"
+msgstr ""
+
+#: includes/deals/fields/sections-inventory.php:51
+msgid "Existing Stock Quantity"
+msgstr ""
+
+#: includes/deals/fields/sections-inventory.php:59
+msgid "Quantity"
+msgstr ""
+
+#: includes/deals/fields/sections-inventory.php:60
+msgid "Custom quantity available for purchase per product in this deal."
+msgstr ""
+
+#: includes/deals/fields/sections-inventory.php:74
+msgid "Calculate Sold Units (for counter bar)"
+msgstr ""
+
+#: includes/deals/fields/sections-inventory.php:79
+msgid "Current Occurrence"
+msgstr ""
+
+#: includes/deals/fields/sections-inventory.php:83
+msgid "Overall Deal"
+msgstr ""
+
+#: includes/deals/fields/sections-inventory.php:88
+msgid "Need help? Learn More"
+msgstr ""
+
+#: includes/deals/fields/sections-inventory.php:91
+msgid "Include out-of-stock products"
+msgstr ""
+
+#: includes/deals/fields/sections-inventory.php:94
+msgid "Apply inventory, timer, and counter bar to products WooCommerce marks as out of stock."
+msgstr ""
+
+#: includes/deals/fields/sections-inventory.php:100
+msgid "End deal when sold out"
+msgstr ""
+
+#: includes/deals/fields/sections-inventory.php:103
+msgid "Set the deal to Inactive after every matched product sells its inventory goal."
+msgstr ""
+
+#: includes/deals/rules/abstract-class-rule-type.php:67
+#: includes/deals/rules/class-rule-type-product-price.php:52
+msgid "is equal to"
+msgstr ""
+
+#: includes/deals/rules/abstract-class-rule-type.php:71
+#: includes/deals/rules/class-rule-type-product-price.php:56
+msgid "is not equal to"
+msgstr ""
+
+#: includes/deals/rules/abstract-class-rule-type.php:107
+msgid "Enter a number"
+msgstr ""
+
+#: includes/deals/rules/abstract-class-rule-type.php:111
+#: src/admin/components/deals/product-select.js:28
+msgid "Search products…"
+msgstr ""
+
+#: includes/deals/rules/abstract-class-rule-type.php:114
+msgid "Enter a value"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-all-products.php:28
+msgid "All Products"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-all-products.php:35
+#: includes/deals/rules/class-rule-type-product-category.php:35
+#: includes/deals/rules/class-rule-type-product-price.php:35
+#: includes/deals/rules/class-rule-type-product-select.php:35
+#: includes/deals/rules/class-rule-type-product-tag.php:35
+#: includes/deals/rules/class-rule-type-product-type.php:35
+#: includes/deals/rules/class-rule-type-stock-status.php:35
+#: includes/dynamic-tags/tags-basic.php:327
+msgid "Product"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-all-products.php:56
+msgid "Deal applies to all products in your store."
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-always.php:35
+#: includes/dynamic-tags/tags-basic.php:324
+msgid "General"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-always.php:56
+msgid "Deal will always display for all visitors on your site."
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-date.php:28
+msgid "Date"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-date.php:35
+#: includes/deals/rules/class-rule-type-day.php:35
+#: includes/deals/rules/class-rule-type-time.php:35
+msgid "Date / Time"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-date.php:52
+msgid "is"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-date.php:56
+msgid "is not"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-date.php:60
+#: includes/deals/rules/class-rule-type-time.php:58
+msgid "is after"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-date.php:64
+#: includes/deals/rules/class-rule-type-time.php:62
+msgid "is before"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-day.php:28
+msgid "Day of week"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-day.php:50
+msgid "Monday"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-day.php:51
+msgid "Tuesday"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-day.php:52
+msgid "Wednesday"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-day.php:53
+msgid "Thursday"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-day.php:54
+msgid "Friday"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-day.php:55
+msgid "Saturday"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-day.php:56
+msgid "Sunday"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-day.php:67
+#: includes/deals/rules/class-rule-type-product-category.php:59
+#: includes/deals/rules/class-rule-type-product-select.php:45
+#: includes/deals/rules/class-rule-type-product-tag.php:59
+#: includes/deals/rules/class-rule-type-product-type.php:59
+msgid "matches any of"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-day.php:71
+#: includes/deals/rules/class-rule-type-product-category.php:63
+#: includes/deals/rules/class-rule-type-product-select.php:49
+#: includes/deals/rules/class-rule-type-product-tag.php:63
+#: includes/deals/rules/class-rule-type-product-type.php:63
+msgid "matches none of"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-day.php:90
+msgid "Select days…"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-day.php:108
+msgid "Any day"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-product-category.php:28
+msgid "Category"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-product-category.php:67
+#: includes/deals/rules/class-rule-type-product-select.php:53
+#: includes/deals/rules/class-rule-type-product-tag.php:67
+#: includes/deals/rules/class-rule-type-product-type.php:67
+msgid "matches all of"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-product-category.php:78
+#: includes/deals/rules/class-rule-type-product-category.php:95
+msgid "Select product categories."
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-product-price.php:28
+msgid "Price"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-product-price.php:60
+msgid "is greater than"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-product-price.php:64
+msgid "is less than"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-product-price.php:68
+msgid "is greater or equal to"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-product-price.php:72
+msgid "is less or equal to"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-product-price.php:83
+msgid "Enter a price."
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-product-select.php:28
+msgid "Products"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-product-select.php:66
+#: includes/deals/rules/class-rule-type-product-select.php:77
+#: includes/deals/rules/class-rule-type-product-select.php:92
+msgid "Select one or more products."
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-product-tag.php:28
+#: src/admin/components/deals/dynamic-tags-modal.js:157
+msgid "Tag"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-product-tag.php:78
+#: includes/deals/rules/class-rule-type-product-tag.php:95
+msgid "Select product tags."
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-product-type.php:28
+msgid "Product type"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-product-type.php:78
+#: includes/deals/rules/class-rule-type-product-type.php:95
+msgid "Select product types."
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-stock-status.php:28
+msgid "Stock status"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-stock-status.php:50
+msgid "In stock"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-stock-status.php:51
+msgid "Out of stock"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-stock-status.php:52
+msgid "On backorder"
+msgstr ""
+
+#: includes/deals/rules/class-rule-type-time.php:28
+msgid "Time"
+msgstr ""
+
+#: includes/dynamic-tags/class-dynamic-tag-registry.php:228
+msgid "Deal content"
+msgstr ""
+
+#: includes/dynamic-tags/class-dynamic-tag-registry.php:232
+msgid "Product page"
+msgstr ""
+
+#: includes/dynamic-tags/class-dynamic-tag-registry.php:236
+msgid "Cart & checkout"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:29
+msgid "Site name"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:42
+msgid "Site URL"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:52
+msgid "Shop URL"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:62
+msgid "Cart URL"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:72
+msgid "Store email"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:82
+msgid "Current date"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:92
+msgid "Current time"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:103
+msgid "Deal name"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:112
+msgid "Deal start date"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:121
+msgid "Deal end date"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:130
+msgid "Deal start time"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:139
+msgid "Deal end time"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:148
+msgid "Days remaining"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:157
+msgid "Hours remaining"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:166
+msgid "Minutes remaining"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:175
+msgid "Countdown timer (component)"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:185
+msgid "Counter bar (component)"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:196
+msgid "Remaining units"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:206
+msgid "Sold units"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:216
+msgid "Total units goal"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:226
+msgid "Stock sold (%)"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:237
+msgid "Product name"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:247
+msgid "Product regular price"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:257
+msgid "Product sale price"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:267
+msgid "Product URL"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:277
+msgid "Discount (%)"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:288
+msgid "Customer first name"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:301
+msgid "Customer email"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:325
+#: src/admin/components/deals/deal-list-table.js:459
+#: src/admin/components/deals/deal-list-table.js:460
+msgid "Deal"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:326
+msgid "Inventory & urgency"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:328
+msgid "Customer"
+msgstr ""
+
+#: includes/dynamic-tags/tags-basic.php:329
+msgid "Cart"
+msgstr ""
+
+#. translators: %s is the plugin name
+#: includes/functions.php:146
+#, php-format
+msgid "Thanks for installing %s. Create your first deal to add countdown timers, banners and dynamic discounts to your WooCommerce store."
+msgstr ""
+
+#. translators: %s is the plugin name
+#: includes/functions.php:154
+#, php-format
+msgid "Need a hand? Read the documentation or contact our support team. %s helps you run rule-based promotions with urgency that converts."
+msgstr ""
+
+#: includes/functions.php:163
+msgid "Get started"
+msgstr ""
+
+#. translators: %s is the plugin name
+#: includes/functions.php:190
+#, php-format
+msgid "Find documentation, updates and product news for %s on our website."
+msgstr ""
+
+#: includes/functions.php:196
+msgid "Visit site"
+msgstr ""
+
+#: includes/functions.php:201
+msgid "Knowledge base"
+msgstr ""
+
+#: includes/functions.php:202
+msgid "Browse step-by-step guides and documentation for DealPulse."
+msgstr ""
+
+#: includes/functions.php:206
+msgid "Visit knowledge base"
+msgstr ""
+
+#: includes/functions.php:212
+msgid "Support"
+msgstr ""
+
+#. translators: %s is the plugin name
+#: includes/functions.php:215
+msgid "Our support team is here to help if you run into any problems while using this plugin."
+msgstr ""
+
+#: includes/functions.php:221
+msgid "Create a support thread"
+msgstr ""
+
+#: includes/notices/class-notice-plugin-review.php:51
+msgid "Enjoying the plugin?"
+msgstr ""
+
+#: includes/notices/class-notice-plugin-review.php:59
+msgid "If this plugin helps your store, please leave a quick review on WordPress.org. It helps us improve and supports future updates."
+msgstr ""
+
+#: includes/notices/class-notice-plugin-review.php:115
+msgid "Leave a review"
+msgstr ""
+
+#: includes/notices/class-notice-plugin-review.php:121
+msgid "Maybe later"
+msgstr ""
+
+#: includes/notices/class-notice-update-available.php:43
+msgid "Update available"
+msgstr ""
+
+#: includes/notices/class-notice-update-available.php:51
+msgid "A new version of this plugin is available."
+msgstr ""
+
+#: includes/notices/class-notice-update-available.php:76
+msgid "View updates"
+msgstr ""
+
+#: includes/notices/class-notice-wc-not-installed.php:43
+msgid "WooCommerce required"
+msgstr ""
+
+#: includes/notices/class-notice-wc-not-installed.php:51
+msgid "WooCommerce is required. Please install and activate it to use deal pricing features."
+msgstr ""
+
+#: includes/notices/class-notice-wc-not-installed.php:69
+msgid "Go to Plugins"
+msgstr ""
+
+#: includes/notices/class-notice-wc-not-installed.php:75
+#: includes/notices/class-notice-wc-tables-missing.php:72
+msgid "Open Tools"
+msgstr ""
+
+#: includes/notices/class-notice-wc-tables-missing.php:43
+msgid "Database tables missing"
+msgstr ""
+
+#: includes/notices/class-notice-wc-tables-missing.php:51
+msgid "Some required database tables are missing. Go to Tools to create them."
+msgstr ""
+
+#: includes/notices/class-notice-wc-tables-missing.php:78
+msgid "Create tables now"
+msgstr ""
+
+#: includes/notices/class-wpext-dealpulse-notice-manager.php:123
+msgid "Unknown notice."
+msgstr ""
+
+#: includes/notices/class-wpext-dealpulse-notice-manager.php:130
+msgid "Invalid notice action."
+msgstr ""
+
+#: includes/settings/class-wpext-dealpulse-settings-registry.php:67
+msgid "General settings"
+msgstr ""
+
+#: includes/settings/class-wpext-dealpulse-settings-registry.php:71
+msgid "Hide if the counter 00"
+msgstr ""
+
+#: includes/settings/class-wpext-dealpulse-settings-registry.php:72
+msgid "Automatically hide countdown units when the remaining time drops below a threshold."
+msgstr ""
+
+#: includes/settings/class-wpext-dealpulse-settings-registry.php:77
+msgid "Hide Days"
+msgstr ""
+
+#: includes/settings/class-wpext-dealpulse-settings-registry.php:78
+msgid "Hide the days unit when less than 24 hours remain on the countdown timer."
+msgstr ""
+
+#: includes/settings/class-wpext-dealpulse-settings-registry.php:84
+msgid "Hide Hours"
+msgstr ""
+
+#: includes/settings/class-wpext-dealpulse-settings-registry.php:85
+msgid "Hide the hours unit when less than 1 hour remains on the countdown timer."
+msgstr ""
+
+#: includes/settings/class-wpext-dealpulse-settings-registry.php:91
+msgid "Reload Page"
+msgstr ""
+
+#: includes/settings/class-wpext-dealpulse-settings-registry.php:92
+msgid "Reload the current page when the countdown timer reaches zero."
+msgstr ""
+
+#: includes/settings/class-wpext-dealpulse-settings-registry.php:438
+#: src/admin/pages/settings/schema-settings.js:585
+msgid "Unknown settings tab."
+msgstr ""
+
+#: includes/settings/class-wpext-dealpulse-settings-registry.php:442
+msgid "Invalid settings payload."
+msgstr ""
+
+#: includes/tools/class-wpext-dealpulse-tools-service.php:63
+msgid "Database installer unavailable."
+msgstr ""
+
+#: includes/tools/class-wpext-dealpulse-tools-service.php:80
+msgid "Unknown tools action."
+msgstr ""
+
+#: includes/tools/class-wpext-dealpulse-tools-service.php:102
+msgid "WooCommerce"
+msgstr ""
+
+#: includes/tools/class-wpext-dealpulse-tools-service.php:103
+msgid "WooCommerce must be installed and active."
+msgstr ""
+
+#: includes/tools/class-wpext-dealpulse-tools-service.php:105
+#: includes/tools/class-wpext-dealpulse-tools-service.php:139
+#: includes/tools/class-wpext-dealpulse-tools-service.php:171
+msgid "OK"
+msgstr ""
+
+#: includes/tools/class-wpext-dealpulse-tools-service.php:105
+#: includes/tools/class-wpext-dealpulse-tools-service.php:139
+msgid "Missing"
+msgstr ""
+
+#: includes/tools/class-wpext-dealpulse-tools-service.php:109
+msgid "Install WooCommerce"
+msgstr ""
+
+#: includes/tools/class-wpext-dealpulse-tools-service.php:130
+msgid "Plugin database tables"
+msgstr ""
+
+#: includes/tools/class-wpext-dealpulse-tools-service.php:132
+msgid "All deal tables exist."
+msgstr ""
+
+#. translators: %s: comma-separated table names
+#: includes/tools/class-wpext-dealpulse-tools-service.php:135
+#, php-format
+msgid "Missing tables: %s"
+msgstr ""
+
+#: includes/tools/class-wpext-dealpulse-tools-service.php:143
+msgid "Create missing tables"
+msgstr ""
+
+#: includes/tools/class-wpext-dealpulse-tools-service.php:163
+msgid "Database schema version"
+msgstr ""
+
+#. translators: 1: installed version, 2: expected version
+#: includes/tools/class-wpext-dealpulse-tools-service.php:166
+#, php-format
+msgid "Installed: %1$s · Expected: %2$s"
+msgstr ""
+
+#: includes/tools/class-wpext-dealpulse-tools-service.php:171
+msgid "Upgrade needed"
+msgstr ""
+
+#: includes/tools/class-wpext-dealpulse-tools-service.php:175
+msgid "Run database upgrade"
+msgstr ""
+
+#. translators: 1: product name, 2: remaining stock
+#: includes/woocommerce/class-inventory-stock-bridge.php:573
+#, php-format
+msgid "Sorry, we only have %2$d of \"%1$s\" left for this deal."
+msgstr ""
+
+#: src/admin/components/admin-notices-panel.js:37
+msgid "Show all hidden informations, notices and documentations"
+msgstr ""
+
+#: src/admin/components/admin-notices-panel.js:58
+msgid "No dismissed notices."
+msgstr ""
+
+#: src/admin/components/admin-notices-panel.js:79
+msgid "No active notices. Everything looks good."
+msgstr ""
+
+#: src/admin/components/admin-notices.js:128
+msgid "Alert!"
+msgstr ""
+
+#: src/admin/components/admin-notices.js:211
+msgid "Dismiss"
+msgstr ""
+
+#: src/admin/components/base/data.js:192
+msgid "Updated successfully"
+msgstr ""
+
+#: src/admin/components/base/header.js:245
+msgid "Close sidebar"
+msgstr ""
+
+#: src/admin/components/base/header.js:249
+msgid "Open sidebar"
+msgstr ""
+
+#: src/admin/components/base/header.js:282
+msgid "Close notification"
+msgstr ""
+
+#: src/admin/components/deals/counter-bar-preview.js:47
+msgid "Hurry up! Just 40 items left in stock"
+msgstr ""
+
+#: src/admin/components/deals/counter-bar-preview.js:159
+msgid "Preview reflects edges, skin, width, position, and colors."
+msgstr ""
+
+#: src/admin/components/deals/counter-timer-preview.js:43
+msgid "Fill uses the accent color for unit backgrounds. Adjust width, height, and radius below."
+msgstr ""
+
+#: src/admin/components/deals/counter-timer-preview.js:49
+msgid "Outline uses a transparent unit with an accent border. Adjust width, height, and radius below."
+msgstr ""
+
+#: src/admin/components/deals/counter-timer-preview.js:55
+msgid "Vertical stacks each time unit in a column with the label on the right."
+msgstr ""
+
+#: src/admin/components/deals/counter-timer-preview.js:61
+msgid "Circle uses round units with a progress ring on days, hours, minutes, and seconds."
+msgstr ""
+
+#: src/admin/components/deals/counter-timer-preview.js:66
+msgid "Default uses your unit background, width, height, radius, and text colors."
+msgstr ""
+
+#: src/admin/components/deals/counter-timer-preview.js:173
+msgid "days"
+msgstr ""
+
+#: src/admin/components/deals/counter-timer-preview.js:180
+msgid "hours"
+msgstr ""
+
+#: src/admin/components/deals/counter-timer-preview.js:187
+msgid "minutes"
+msgstr ""
+
+#: src/admin/components/deals/counter-timer-preview.js:194
+msgid "seconds"
+msgstr ""
+
+#: src/admin/components/deals/deal-dashboard.js:130
+msgid "Could not load deal dashboard."
+msgstr ""
+
+#: src/admin/components/deals/deal-dashboard.js:147
+msgid "Overview"
+msgstr ""
+
+#: src/admin/components/deals/deal-dashboard.js:150
+msgid "Deal performance at a glance."
+msgstr ""
+
+#: src/admin/components/deals/deal-dashboard.js:159
+#: src/admin/components/deals/deal-list-table.js:341
+#: src/admin/components/deals/deal-list-table.js:343
+msgid "Refresh"
+msgstr ""
+
+#: src/admin/components/deals/deal-dashboard.js:163
+msgid "Manage Deals"
+msgstr ""
+
+#: src/admin/components/deals/deal-editing-blocked.js:16
+msgid "Deal editing is unavailable"
+msgstr ""
+
+#: src/admin/components/deals/deal-editing-blocked.js:20
+msgid "Resolve the alerts above before creating or editing deals."
+msgstr ""
+
+#: src/admin/components/deals/deal-fullscreen-shell.js:51
+#: src/admin/components/deals/deal-list-table.js:464
+msgid "Priority"
+msgstr ""
+
+#: src/admin/components/deals/deal-fullscreen-shell.js:52
+msgid "Higher number wins when multiple deals match the same product."
+msgstr ""
+
+#: src/admin/components/deals/deal-fullscreen-shell.js:90
+#: src/admin/components/deals/deal-list-table.js:118
+#: src/admin/utils/deal-runtime-label.js:153
+#: src/admin/utils/deal-runtime-label.js:225
+#: src/admin/utils/deal-runtime-label.js:270
+msgid "Inactive"
+msgstr ""
+
+#: src/admin/components/deals/deal-fullscreen-shell.js:111
+#: src/admin/components/deals/deal-shell.js:37
+msgid "Close"
+msgstr ""
+
+#: src/admin/components/deals/deal-fullscreen-shell.js:140
+#: src/admin/pages/settings/schema-settings.js:817
+msgid "Saving…"
+msgstr ""
+
+#: src/admin/components/deals/deal-fullscreen-shell.js:141
+msgid "Update"
+msgstr ""
+
+#: src/admin/components/deals/deal-list-table.js:25
+msgid "Recurring"
+msgstr ""
+
+#: src/admin/components/deals/deal-list-table.js:28
+msgid "Evergreen"
+msgstr ""
+
+#: src/admin/components/deals/deal-list-table.js:31
+msgid "Cart Discount"
+msgstr ""
+
+#: src/admin/components/deals/deal-list-table.js:33
+msgid "Fixed Date"
+msgstr ""
+
+#. translators: %d: discount percentage
+#: src/admin/components/deals/deal-list-table.js:58
+#, js-format
+msgid "%d%% Off"
+msgstr ""
+
+#. translators: %s: flat sale price
+#: src/admin/components/deals/deal-list-table.js:63
+#, js-format
+msgid "Flat %s"
+msgstr ""
+
+#. translators: %s: discount amount
+#: src/admin/components/deals/deal-list-table.js:68
+#, js-format
+msgid "%s Off"
+msgstr ""
+
+#. translators: %d: custom stock quantity
+#: src/admin/components/deals/deal-list-table.js:82
+#, js-format
+msgid "Inventory: Custom Stock (%d)"
+msgstr ""
+
+#: src/admin/components/deals/deal-list-table.js:116
+msgid "All"
+msgstr ""
+
+#: src/admin/components/deals/deal-list-table.js:268
+#: src/admin/components/deals/elements-panel.js:204
+msgid "Edit"
+msgstr ""
+
+#: src/admin/components/deals/deal-list-table.js:273
+msgid "Deactivate"
+msgstr ""
+
+#: src/admin/components/deals/deal-list-table.js:274
+msgid "Activate"
+msgstr ""
+
+#: src/admin/components/deals/deal-list-table.js:278
+msgid "Duplicate"
+msgstr ""
+
+#. translators: %s: schedule type label
+#: src/admin/components/deals/deal-list-table.js:291
+#, js-format
+msgid "Type: %s"
+msgstr ""
+
+#: src/admin/components/deals/deal-list-table.js:303
+msgid "Results"
+msgstr ""
+
+#: src/admin/components/deals/deal-list-table.js:350
+msgid "Loading deals…"
+msgstr ""
+
+#: src/admin/components/deals/deal-list-table.js:367
+#: src/admin/components/deals/deal-list-table.js:451
+msgid "Select all"
+msgstr ""
+
+#. translators: %d: number of selected deals
+#: src/admin/components/deals/deal-list-table.js:375
+#, js-format
+msgid "%d items selected in the list"
+msgstr ""
+
+#: src/admin/components/deals/deal-list-table.js:387
+msgid "Clear All"
+msgstr ""
+
+#: src/admin/components/deals/deal-list-table.js:458
+msgid "Name"
+msgstr ""
+
+#: src/admin/components/deals/deal-list-table.js:462
+msgid "Status"
+msgstr ""
+
+#: src/admin/components/deals/deal-list-table.js:463
+#: src/admin/utils/deal-elements.js:23
+msgid "Timer"
+msgstr ""
+
+#: src/admin/components/deals/deal-list-table.js:471
+msgid "No deals match your filters."
+msgstr ""
+
+#: src/admin/components/deals/deal-list-table.js:501
+msgid "Actions"
+msgstr ""
+
+#: src/admin/components/deals/deal-shell.js:29
+msgid "Back to deals"
+msgstr ""
+
+#: src/admin/components/deals/delete-deal-modal.js:19
+msgid "(no title)"
+msgstr ""
+
+#: src/admin/components/deals/delete-deal-modal.js:26
+msgid "Delete Deals"
+msgstr ""
+
+#: src/admin/components/deals/delete-deal-modal.js:27
+msgid "Delete Deal"
+msgstr ""
+
+#: src/admin/components/deals/delete-deal-modal.js:38
+#: src/admin/components/deals/delete-deal-modal.js:44
+msgid "You are about to delete"
+msgstr ""
+
+#: src/admin/components/deals/delete-deal-modal.js:40
+msgid "deals"
+msgstr ""
+
+#: src/admin/components/deals/delete-deal-modal.js:48
+msgid ". This action cannot be undone. Cancel to stop, Delete to proceed."
+msgstr ""
+
+#: src/admin/components/deals/delete-deal-modal.js:59
+msgid "Cancel"
+msgstr ""
+
+#: src/admin/components/deals/dynamic-tags-field.js:72
+#: src/admin/components/deals/dynamic-tags-modal.js:113
+msgid "Dynamic Tags"
+msgstr ""
+
+#: src/admin/components/deals/dynamic-tags-field.js:74
+msgid "Tags"
+msgstr ""
+
+#: src/admin/components/deals/dynamic-tags-modal.js:122
+#: src/admin/pages/settings/schema-settings.js:182
+msgid "Search by name"
+msgstr ""
+
+#: src/admin/components/deals/dynamic-tags-modal.js:129
+msgid "Tag groups"
+msgstr ""
+
+#: src/admin/components/deals/dynamic-tags-modal.js:147
+msgid "No dynamic tags match your search."
+msgstr ""
+
+#: src/admin/components/deals/dynamic-tags-modal.js:156
+msgid "Label"
+msgstr ""
+
+#: src/admin/components/deals/dynamic-tags-modal.js:187
+msgid "Copied"
+msgstr ""
+
+#: src/admin/components/deals/dynamic-tags-modal.js:191
+msgid "Copy tag"
+msgstr ""
+
+#: src/admin/components/deals/dynamic-tags-modal.js:212
+msgid "Click a label to insert, or use the copy icon. Tags are replaced on the storefront with live data."
+msgstr ""
+
+#: src/admin/components/deals/elements-live-preview-dock.js:15
+msgid "Countdown timer preview"
+msgstr ""
+
+#: src/admin/components/deals/elements-live-preview-dock.js:19
+msgid "Counter bar preview"
+msgstr ""
+
+#: src/admin/components/deals/elements-live-preview-dock.js:163
+msgid "Drag to resize preview"
+msgstr ""
+
+#: src/admin/components/deals/elements-live-preview-dock.js:169
+#: src/admin/components/deals/elements-panel.js:192
+msgid "Live preview"
+msgstr ""
+
+#: src/admin/components/deals/elements-live-preview-dock.js:172
+msgid "Drag left edge to resize"
+msgstr ""
+
+#: src/admin/components/deals/elements-live-preview-dock.js:177
+#: src/admin/components/deals/elements-panel.js:191
+msgid "Hide preview"
+msgstr ""
+
+#: src/admin/components/deals/elements-panel.js:18
+msgid "Single product page"
+msgstr ""
+
+#: src/admin/components/deals/elements-panel.js:22
+msgid "Single product page · requires inventory goal"
+msgstr ""
+
+#: src/admin/components/deals/elements-panel.js:29
+msgid "Optional product page content"
+msgstr ""
+
+#: src/admin/components/deals/elements-panel.js:169
+#: src/admin/components/deals/schema-fields-panel.js:123
+msgid "Show"
+msgstr ""
+
+#: src/admin/components/deals/elements-panel.js:203
+msgid "Collapse"
+msgstr ""
+
+#: src/admin/components/deals/elements-panel.js:217
+msgid "No settings for this element yet."
+msgstr ""
+
+#: src/admin/components/deals/elements-panel.js:286
+msgid "Choose which elements appear on the storefront during this deal. Expand a row to edit details."
+msgstr ""
+
+#: src/admin/components/deals/language-select.js:49
+msgid "No options available."
+msgstr ""
+
+#: src/admin/components/deals/language-select.js:58
+msgid "Add…"
+msgstr ""
+
+#: src/admin/components/deals/language-select.js:72
+#: src/admin/components/deals/options-search-multiselect.js:101
+#: src/admin/components/deals/search-select.js:11
+#: src/admin/pages/settings/schema-settings.js:243
+#: src/admin/pages/settings/schema-settings.js:487
+msgid "Remove"
+msgstr ""
+
+#: src/admin/components/deals/options-search-multiselect.js:76
+#: src/admin/components/deals/taxonomy-select.js:44
+msgid "Search product types…"
+msgstr ""
+
+#: src/admin/components/deals/options-search-multiselect.js:121
+#: src/admin/components/deals/taxonomy-select.js:49
+msgid "Add another product type…"
+msgstr ""
+
+#. translators: 1: position percent, 2: width percent
+#: src/admin/components/deals/position-slider-control.js:92
+#, js-format
+msgid "%1$d%% · width %2$d%%"
+msgstr ""
+
+#. translators: %d: width percentage
+#: src/admin/components/deals/position-slider-control.js:128
+#, js-format
+msgid "%d%%"
+msgstr ""
+
+#: src/admin/components/deals/product-select.js:29
+msgid "Add another product…"
+msgstr ""
+
+#: src/admin/components/deals/product-select.js:30
+msgid "Remove product"
+msgstr ""
+
+#: src/admin/components/deals/rules-builder.js:57
+msgid "—"
+msgstr ""
+
+#: src/admin/components/deals/rules-builder.js:105
+#: src/admin/components/deals/rules-builder.js:174
+msgid "Select…"
+msgstr ""
+
+#: src/admin/components/deals/rules-builder.js:169
+msgid "For"
+msgstr ""
+
+#: src/admin/components/deals/rules-builder.js:213
+msgid "Value"
+msgstr ""
+
+#: src/admin/components/deals/rules-builder.js:231
+msgid "Remove condition"
+msgstr ""
+
+#: src/admin/components/deals/rules-builder.js:247
+msgid "AND"
+msgstr ""
+
+#: src/admin/components/deals/rules-builder.js:258
+msgid "OR"
+msgstr ""
+
+#: src/admin/components/deals/rules-builder.js:345
+msgid "Filters"
+msgstr ""
+
+#: src/admin/components/deals/rules-builder.js:348
+msgid "Apply this deal when these conditions are matched."
+msgstr ""
+
+#: src/admin/components/deals/rules-builder.js:401
+msgid "AND Condition"
+msgstr ""
+
+#: src/admin/components/deals/rules-builder.js:413
+msgid "OR Condition"
+msgstr ""
+
+#: src/admin/components/deals/rules-builder.js:419
+msgid "Clear Filters"
+msgstr ""
+
+#: src/admin/components/deals/rules-panel.js:26
+msgid "Conditional display rules"
+msgstr ""
+
+#. translators: %d: number of rule groups
+#: src/admin/components/deals/rules-panel.js:31
+#, js-format
+msgid "%d filter group(s)"
+msgstr ""
+
+#: src/admin/components/deals/schema-fields-panel.js:81
+msgid "All schedule dates and times use your WordPress store timezone."
+msgstr ""
+
+#: src/admin/components/deals/schema-fields-panel.js:86
+msgid "Current store time:"
+msgstr ""
+
+#: src/admin/components/deals/schema-fields-panel.js:124
+msgid "Hide"
+msgstr ""
+
+#: src/admin/components/deals/schema-fields-panel.js:144
+msgid "Yes"
+msgstr ""
+
+#: src/admin/components/deals/schema-fields-panel.js:145
+msgid "No"
+msgstr ""
+
+#: src/admin/components/deals/schema-fields-panel.js:234
+msgid "Read Docs"
+msgstr ""
+
+#: src/admin/components/deals/schema-fields-panel.js:510
+msgid "Select Color"
+msgstr ""
+
+#: src/admin/components/deals/schema-fields-panel.js:588
+msgid "No fields registered for this tab."
+msgstr ""
+
+#: src/admin/components/deals/search-select.js:10
+#: src/admin/components/deals/taxonomy-select.js:50
+msgid "Add another…"
+msgstr ""
+
+#: src/admin/components/deals/start-schedule-control.js:9
+msgid "1 minute after"
+msgstr ""
+
+#: src/admin/components/deals/start-schedule-control.js:10
+msgid "3 minutes after"
+msgstr ""
+
+#: src/admin/components/deals/start-schedule-control.js:11
+msgid "5 minutes after"
+msgstr ""
+
+#: src/admin/components/deals/start-schedule-control.js:12
+msgid "15 minutes after"
+msgstr ""
+
+#: src/admin/components/deals/start-schedule-control.js:13
+msgid "30 minutes after"
+msgstr ""
+
+#: src/admin/components/deals/start-schedule-control.js:14
+msgid "1 hour after"
+msgstr ""
+
+#: src/admin/components/deals/start-schedule-control.js:15
+msgid "1 hour 20 minutes after"
+msgstr ""
+
+#: src/admin/components/deals/start-schedule-control.js:16
+msgid "Custom…"
+msgstr ""
+
+#: src/admin/components/deals/start-schedule-control.js:142
+msgid "Start after"
+msgstr ""
+
+#: src/admin/components/deals/start-schedule-control.js:143
+msgid "Deal start is calculated from the current store time when you save."
+msgstr ""
+
+#: src/admin/components/deals/start-schedule-control.js:209
+msgid "Starts on:"
+msgstr ""
+
+#: src/admin/components/deals/taxonomy-select.js:28
+msgid "category"
+msgstr ""
+
+#: src/admin/components/deals/taxonomy-select.js:29
+msgid "tag"
+msgstr ""
+
+#: src/admin/components/deals/taxonomy-select.js:30
+msgid "product type"
+msgstr ""
+
+#. translators: %s: taxonomy label
+#: src/admin/components/deals/taxonomy-select.js:34
+#, js-format
+msgid "Remove %s"
+msgstr ""
+
+#: src/admin/pages/deals/list.js:49
+msgid "Could not load deals."
+msgstr ""
+
+#: src/admin/pages/deals/list.js:64
+msgid "New deal"
+msgstr ""
+
+#: src/admin/pages/deals/list.js:128
+msgid "Copy"
+msgstr ""
+
+#: src/admin/pages/deals/list.js:136
+msgid "Could not duplicate deal."
+msgstr ""
+
+#: src/admin/pages/deals/list.js:152
+msgid "Could not update status."
+msgstr ""
+
+#: src/admin/pages/deals/list.js:185
+msgid "Create Deal"
+msgstr ""
+
+#: src/admin/pages/deals/single.js:61
+msgid "Invalid deal."
+msgstr ""
+
+#: src/admin/pages/deals/single.js:84
+msgid "Could not load deal."
+msgstr ""
+
+#: src/admin/pages/deals/single.js:178
+msgid "Saved successfully"
+msgstr ""
+
+#: src/admin/pages/deals/single.js:182
+msgid "Could not save deal."
+msgstr ""
+
+#: src/admin/pages/deals/single.js:233
+msgid "Deal settings"
+msgstr ""
+
+#: src/admin/pages/deals/single.js:270
+msgid "Rules are shared across all languages. Changes apply to every locale variant."
+msgstr ""
+
+#: src/admin/pages/deals/single.js:327
+msgid "No fields for this tab yet."
+msgstr ""
+
+#: src/admin/pages/deals/single.js:336
+msgid "Loading…"
+msgstr ""
+
+#: src/admin/pages/deals/single.js:346
+msgid "Loading deal…"
+msgstr ""
+
+#: src/admin/pages/deals/single.js:355
+msgid "Error"
+msgstr ""
+
+#: src/admin/pages/rules/index.js:46
+msgid "Could not load rules."
+msgstr ""
+
+#: src/admin/pages/rules/index.js:67
+msgid "Loading rules…"
+msgstr ""
+
+#: src/admin/pages/rules/index.js:75
+msgid "No rules returned."
+msgstr ""
+
+#: src/admin/pages/settings/routes.js:18
+msgid "No tabs registered in PHP."
+msgstr ""
+
+#: src/admin/pages/settings/routes.js:55
+msgid "Loading settings…"
+msgstr ""
+
+#: src/admin/pages/settings/schema-settings.js:448
+msgid "Hex"
+msgstr ""
+
+#: src/admin/pages/settings/schema-settings.js:468
+msgid "Attachment ID:"
+msgstr ""
+
+#: src/admin/pages/settings/schema-settings.js:479
+msgid "Select image"
+msgstr ""
+
+#: src/admin/pages/settings/schema-settings.js:608
+msgid "Panel sections"
+msgstr ""
+
+#: src/admin/pages/settings/schema-settings.js:773
+msgid "Saved."
+msgstr ""
+
+#: src/admin/pages/settings/schema-settings.js:782
+msgid "Could not save settings."
+msgstr ""
+
+#: src/admin/pages/settings/schema-settings.js:818
+msgid "Save settings"
+msgstr ""
+
+#: src/admin/pages/settings/schema-settings.js:859
+msgid "Could not load settings UI."
+msgstr ""
+
+#: src/admin/pages/tools/index.js:71
+msgid "Could not load tools."
+msgstr ""
+
+#: src/admin/pages/tools/index.js:98
+msgid "Action failed."
+msgstr ""
+
+#: src/admin/pages/tools/index.js:119
+msgid "Tools sections"
+msgstr ""
+
+#: src/admin/pages/tools/index.js:133
+msgid "Loading system checks…"
+msgstr ""
+
+#: src/admin/utils/deal-elements.js:29
+msgid "Bar"
+msgstr ""
+
+#: src/admin/utils/deal-elements.js:41
+msgid "Sticky Header"
+msgstr ""
+
+#: src/admin/utils/deal-elements.js:47
+msgid "Sticky Footer"
+msgstr ""
+
+#: src/admin/utils/deal-elements.js:53
+msgid "Custom Text"
+msgstr ""
+
+#: src/admin/utils/deal-runtime-label.js:44
+#: src/admin/utils/deal-runtime-label.js:76
+msgid "1 day"
+msgstr ""
+
+#. translators: %d: number of days
+#: src/admin/utils/deal-runtime-label.js:47
+#: src/admin/utils/deal-runtime-label.js:79
+#, js-format
+msgid "%d days"
+msgstr ""
+
+#: src/admin/utils/deal-runtime-label.js:53
+#: src/admin/utils/deal-runtime-label.js:94
+msgid "1 min"
+msgstr ""
+
+#. translators: %d: minutes
+#: src/admin/utils/deal-runtime-label.js:56
+#: src/admin/utils/deal-runtime-label.js:97
+#, js-format
+msgid "%d mins"
+msgstr ""
+
+#: src/admin/utils/deal-runtime-label.js:60
+#: src/admin/utils/deal-runtime-label.js:85
+msgid "1 hour"
+msgstr ""
+
+#. translators: %d: hours
+#: src/admin/utils/deal-runtime-label.js:63
+#: src/admin/utils/deal-runtime-label.js:88
+#, js-format
+msgid "%d hours"
+msgstr ""
+
+#. translators: 1: day phrase, 2: hour or minute phrase
+#: src/admin/utils/deal-runtime-label.js:68
+#, js-format
+msgid "%1$s and %2$s"
+msgstr ""
+
+#: src/admin/utils/deal-runtime-label.js:101
+msgid "less than 1 min"
+msgstr ""
+
+#: src/admin/utils/deal-runtime-label.js:155
+#: src/admin/utils/deal-runtime-label.js:261
+msgid "Running"
+msgstr ""
+
+#. translators: %s: relative time since expiry
+#: src/admin/utils/deal-runtime-label.js:179
+#: src/admin/utils/deal-runtime-label.js:205
+#: src/admin/utils/deal-runtime-label.js:245
+#, js-format
+msgid "Expired %s ago"
+msgstr ""
+
+#. translators: %s: relative time until start
+#: src/admin/utils/deal-runtime-label.js:233
+#, js-format
+msgid "Will start in %s"
+msgstr ""
